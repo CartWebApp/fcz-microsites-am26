@@ -1,0 +1,17 @@
+#home-turtle {
+    width: 50%;
+    height: 50%;
+    border-radius: 0 0 0 50%;
+}
+
+.fcz-main-nav {
+
+}
+
+.home-card {
+    display: grid;
+    object-fit: cover;
+    width: 600px;
+    height: 600px;
+    grid-row: ;
+}
