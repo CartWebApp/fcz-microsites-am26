@@ -1,11 +1,10 @@
 body {
     display: grid;
-    grid: ;
 }
 
 #home-turtle {
     width: 35%;
-    height: 35%;
+    height: 50%;
     border-radius: 0 0 0 50%;
 }
 
@@ -28,13 +27,13 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%); /* Shifts text back by half its own size to truly center it */
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    text-align: center;
+    transform: translate(-50%, -50%);
 }
 
 footer {
+    margin-top: 50%;
+}
+
+.fcz-header-container {
     
 }
