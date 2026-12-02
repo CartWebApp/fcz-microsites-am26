@@ -1,4 +1,19 @@
 body { 
-    background-color: rgb(134, 255, 150);
+    background: rgb(134, 255, 150);
 }
 
+nav {
+    width: 100%;
+    padding: 1rem 5%;
+    border-bottom: 1px solid;
+    backdrop-filter: blur(15px);
+    margin-bottom: 2rem;
+}
+
+.fcz-nav-list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    flex-direction: row;
+    align-items: center;
+}
