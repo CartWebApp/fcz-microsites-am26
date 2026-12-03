@@ -3,8 +3,9 @@ body {
 }
 
 #home-turtle {
-    width: 35%;
-    height: 50%;
+    width: 40rem;
+    height: 30rem;
+    object-fit: cover;
     border-radius: 0 0 0 50%;
 }
 
@@ -16,10 +17,10 @@ body {
 
 .home-card {
     object-fit: cover;
-    width: 37.5rem;
-    height: 37.5rem;
+    width: 24rem;
+    height: 24rem;
     display: grid;
-    grid: auto / repeat(3, auto);
+    grid: auto / repeat(5, auto);
     gap: 15px;
 }
 
@@ -31,9 +32,31 @@ body {
 }
 
 footer {
-    margin-top: 50%;
+    margin-top: 20%;
+}
+
+.banner {
+    background-image:url(homepage-images/home-kodragon.png);
+    background-size: cover;
+    background-position: center;
+    padding: 15%;
+    margin: 0;
+    border: none;
+}
+
+.fcz-logo {
+    margin: 1%;
 }
 
 .fcz-header-container {
-    
+    text-decoration: none;
+    list-style-type: none;
+}
+
+ul {
+    list-style-type: none;
+}
+
+li {
+    text-decoration: none;
 }
