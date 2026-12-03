@@ -75,22 +75,6 @@ img {
     white-space: nowrap;
 }
 
-.skip-link {
-    position: absolute;
-    top: var(--space-xs);
-    left: var(--space-xs);
-    z-index: 100;
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--color-black);
-    color: var(--color-white);
-    font-weight: 600;
-    transform: translateY(-200%);
-}
-
-.skip-link:focus {
-    transform: none;
-}
-
 .text-orange {
     color: var(--color-orange-bright);
 }
