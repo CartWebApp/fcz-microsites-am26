@@ -18,13 +18,13 @@ body {
 .home-card {
     display: grid;
     grid: auto / repeat(5, auto);
+    gap: 1em;
 }
 
 .card {
     object-fit: cover;
     width: 24rem;
     height: 24rem;
-    gap: 15px;
 }
 
 .card-container:hover{
@@ -56,8 +56,7 @@ footer {
 }
 
 .fcz-header-container {
-    text-decoration: none;
-    list-style-type: none;
+
 }
 
 ul {
@@ -69,3 +68,6 @@ a {
     color:#000000;
 }
 
+.nav-text:hover {
+    text-decoration: underline;
+}
