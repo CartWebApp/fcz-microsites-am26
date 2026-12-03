@@ -16,12 +16,19 @@ body {
 }
 
 .home-card {
+    display: grid;
+    grid: auto / repeat(5, auto);
+}
+
+.card {
     object-fit: cover;
     width: 24rem;
     height: 24rem;
-    display: grid;
-    grid: auto / repeat(5, auto);
     gap: 15px;
+}
+
+.card-container:hover{
+    
 }
 
 .card-text {
@@ -40,8 +47,8 @@ footer {
     background-size: cover;
     background-position: center;
     padding: 15%;
-    margin: 0;
-    border: none;
+    margin: none;
+    box-sizing: border-box;
 }
 
 .fcz-logo {
@@ -57,6 +64,8 @@ ul {
     list-style-type: none;
 }
 
-li {
+a {
     text-decoration: none;
+    color:#000000;
 }
+
