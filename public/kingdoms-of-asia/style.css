@@ -596,3 +596,17 @@ img {
 
 
 /* ----------------------------------------------------------------------------Animal Pages -------------------------------------------------------------------------------- */
+.animal-card-classifiction{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: antiquewhite;
+    margin: 50%;
+
+}
+
+.animal-dossier{
+display: flex;
+flex-direction: row;
+margin: 70px;
+}
