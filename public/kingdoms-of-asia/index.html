@@ -36,9 +36,6 @@
                     <img src="images/icon-accessibility.svg" alt="" width="39" height="39">
                     <span class="visually-hidden">Accessibility</span>
                 </a>
-                <div class="accessibility-world-icon accessibility--icon">
-                    <img src="images/icon-globe.svg" alt="" width="33" height="33">
-                </div>
 
                 <a href="#" class="btn btn--tickets">Tickets</a>
                 <a href="#" class="btn btn--membership">Membership</a>
@@ -270,9 +267,44 @@
         </main>
 
         <footer class="site-footer">
-            <div class="site-footer__triangle" aria-hidden="true"></div>
             <div class="site-footer__content">
-                <p>&copy; Fresno Chaffee Zoo</p>
+                <div class="site-footer__columns">
+                    <section class="footer-col" aria-labelledby="footer-zoo">
+                        <h2 id="footer-zoo" class="footer-col__title">Fresno Chaffee Zoo</h2>
+                        <address class="footer-col__address">894 W Belmont Ave<br>Fresno, CA 93728</address>
+                        <ul class="footer-col__links">
+                            <li><a href="#">Hours &amp; directions</a></li>
+                            <li><a href="#">Contact us</a></li>
+                            <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
+                        </ul>
+                    </section>
+
+                    <nav class="footer-col" aria-labelledby="footer-quick">
+                        <h2 id="footer-quick" class="footer-col__title">Quick links</h2>
+                        <ul class="footer-col__links">
+                            <li><a href="index.html">Kingdoms of Asia home</a></li>
+                            <li><a href="#">Tickets</a></li>
+                            <li><a href="#">Membership</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="footer-col" aria-labelledby="footer-exhibits">
+                        <h2 id="footer-exhibits" class="footer-col__title">Explore more exhibits</h2>
+                        <ul class="footer-col__links">
+                            <li><a href="../african-adventure/index.html">African Adventure</a></li>
+                            <li><a href="../reptile-house/index.html">Reptile House</a></li>
+                            <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
+                            <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
+                            <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <p class="site-footer__legal">
+                    &copy; 2026 Fresno Chaffee Zoo
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="#">Photo credits</a>
+                </p>
             </div>
         </footer>
     </body>
