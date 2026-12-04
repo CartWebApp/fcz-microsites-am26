@@ -677,17 +677,56 @@ img {
 
 .dossier-styled .dossier-hero {
     position: relative;
-    height: 260px;
+    height: 500px;
     overflow: hidden;
 }
 
 .dossier-styled .dossier-hero img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: center 75%;
+    object-fit: cover;     
+}
+.songbird {
+    object-position: center 20%;
+}
+
+.rhinoceros-hornbill {
+    object-position: center 20%;
+    transform: scaleX(-1); 
+}
+.sunda-gharial {
     transform: scaleX(-1);
-    /* mirrored, you learn something everyday*/
+    object-position: center 60%;
+}
+
+.giant-gourami {
+    object-position: center 60%;
+}
+
+.komodo-dragon {
+    object-position: center 15%;
+}
+
+.sea-otter {
+    transform: scaleX(-1);
+    object-position: center 15%;
+    
+}
+
+.malayan-tiger {
+    object-position: center 50%;
+    transform: scaleX(-1);
+}
+
+.malayan-tapir {
+    object-position: center 55%;
+}
+
+.sloth-bear {
+    transform: scaleX(-1);  
+}
+.orangutan {
+    transform: scaleX(-1);  
 }
 
 .dossier-styled .dossier-hero::after {
