@@ -677,12 +677,54 @@ img {
 .dossier-styled .dossier-hero__photo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top;
-    transform: scaleX(-1);          /* mirrored, like the Figma frame, so the dragon sits on the left */
+    object-fit: cover;       /* mirrored, like the Figma frame, so the dragon sits on the left */
 }
 
+.songbird {
+    object-position: center 20%;
+}
 
+.rhinoceros-hornbill {
+    object-position: center 20%;
+    transform: scaleX(-1);   /* mirrored, like the Figma frame, so the hornbill sits on the left */
+}
+
+.sunda-gharial {
+    transform: scaleX(-1);
+    object-position: center 60%;
+}
+
+.giant-gourami {
+    object-position: center 60%;
+}
+
+.komodo-dragon {
+    object-position: center 15%;
+}
+
+.sea-otter {
+    transform: scaleX(-1);
+    object-position: center 15%;
+    
+}
+
+.malayan-tiger {
+    object-position: center 50%;
+    transform: scaleX(-1);
+}
+
+.malayan-tapir {
+    object-position: center 55%;
+}
+
+.sloth-bear {
+    transform: scaleX(-1);   /* mirrored, like the Figma frame, so the bear sits on the right */
+}
+
+.orangutan {
+    transform: scaleX(-1);   /* mirrored, like the Figma frame, so the orangutan sits on the right */
+    object-position: center 10%;
+}
 
 .dossier-styled .dossier-hero::after {
     content: "";
