@@ -17,40 +17,6 @@ nav {
 .fcz-logo {
     margin-right: auto;
     width: 18%;
-    position: relative;
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.fac-logo::before {
-    content: '';
-    position: absolute;
-    inset: -10px 140px;
-    background:linear-gradient(315 orange rgb(255, 186, 57) )
-    transition: 0.4s;
-    animation: animate 3s linear infinite;
-}
-
-.box:hover::before{
-    inset:-20px 0px;
-}
-@keyframes animate{
-    0%{
-        transfrom: rotae(0deg);
-
-    }
-    100%{
-        transform: rotate(360deg);
-    }
-}
-
-.box::after{
-    content: '';
-    position: absolute;
-    inset: 6px;
-    background: #0f1846;
-    border-radius: 50%;
-    z-index: 1;
 }
 
 .fcz-nav-list {
@@ -72,4 +38,16 @@ nav {
 .fcz-nav-list li a:hover {
     color: rgb(0, 0, 0);
     text-decoration: underline;
+}
+
+#cards img{
+    width: 500px;
+    height: 350px;
+}
+
+#cards{
+    display: flex;
+    justify-content: space-around;
+    flex-direction: row;
+    gap: 50px;
 }
