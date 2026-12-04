@@ -11,23 +11,21 @@
         <link rel="stylesheet" href="style.css">
     </head>
 
-    <body class="page-home">
-        
-
+    <body>
         <header class="site-header">
             <a href="index.html" class="site-logo">
                 <img src="Photo%20Album/images.png" alt="Fresno Chaffee Zoo home">
             </a>
 
-            <nav class="main-nav" aria-label="Main">
-                <ul class="main-nav__list">
-                    <li><a href="#" class="main-nav__link">Visit <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Animals <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Events <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Conservation <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Learning <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Support <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Blog <span class="chevron" aria-hidden="true"></span></a></li>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Visit</a></li>
+                    <li><a href="#">Animals</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Conservation</a></li>
+                    <li><a href="#">Learning</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Blog</a></li>
                 </ul>
             </nav>
 
@@ -36,271 +34,214 @@
                     <img src="images/icon-accessibility.svg" alt="" width="39" height="39">
                     <span class="visually-hidden">Accessibility</span>
                 </a>
-
                 <a href="#" class="btn btn--tickets">Tickets</a>
                 <a href="#" class="btn btn--membership">Membership</a>
             </div>
         </header>
 
-        <main id="main">
-            <section class="home-hero" aria-labelledby="hero-title">
-                <img class="home-hero__photo" src="./Photo Album/Tiger_card.jpg" alt="A Sumatran tiger resting in the Kingdoms of Asia exhibit">
-                <div class="home-hero__content">
-                    <h1 id="hero-title" class="home-hero__title">Kingdoms of <span class="text-orange">Asia</span></h1>
-                    <p class="home-hero__subtitle">Immersive species dossiers from the heart of Kingdoms of Asia — verified history, photography and the stories behind the animals in our care.</p>
-                    <a href="#animals" class="btn btn--cta">Explore the collection <span aria-hidden="true">&rarr;</span></a>
-                </div>
-                <div class="paw-prints home-hero__paws" aria-hidden="true">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
-                    <img class="paw-prints__paw" src="images/paw-print.svg" alt="" width="69" height="69">
+        <main>
+            <section class="home-hero">
+                <img src="Photo%20Album/Tiger_card.jpg" alt="A Sumatran tiger resting in the Kingdoms of Asia exhibit">
+                <h1>Kingdoms of <span class="text-orange">Asia</span></h1>
+                <p>Immersive species dossiers from the heart of Kingdoms of Asia — the history, photography and the stories behind the animals in our care.</p>
+                <a href="#animals" class="btn btn--cta">Explore the collection <span aria-hidden="true">&rarr;</span></a>
+
+                <div class="paws">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="A paw print svg" width="69" height="69">
                 </div>
             </section>
 
-            <section id="animals" class="animals" aria-labelledby="animals-title">
-                <h2 id="animals-title" class="visually-hidden">Animals of Kingdoms of Asia</h2>
+            <section id="animals" class="animals">
+                <h2 class="visually-hidden">Animals of Kingdoms of Asia</h2>
 
                 <fieldset class="animal-tabs">
                     <legend class="visually-hidden">Show animals by type</legend>
 
-                    <input class="animal-tabs__input" type="radio" name="animal-type" id="tab-all" value="all" checked>
-                    <label class="animal-tabs__tab" for="tab-all">All</label>
+                    <input type="radio" name="animal-type" id="tab-all" value="all" checked>
+                    <label for="tab-all">All</label>
 
-                    <input class="animal-tabs__input" type="radio" name="animal-type" id="tab-mammal" value="mammal">
-                    <label class="animal-tabs__tab" for="tab-mammal">Mammals</label>
+                    <input type="radio" name="animal-type" id="tab-mammal" value="mammal">
+                    <label for="tab-mammal">Mammals</label>
 
-                    <input class="animal-tabs__input" type="radio" name="animal-type" id="tab-reptile" value="reptile">
-                    <label class="animal-tabs__tab" for="tab-reptile">Reptiles</label>
+                    <input type="radio" name="animal-type" id="tab-reptile" value="reptile">
+                    <label for="tab-reptile">Reptiles</label>
 
-                    <input class="animal-tabs__input" type="radio" name="animal-type" id="tab-bird" value="bird">
-                    <label class="animal-tabs__tab" for="tab-bird">Birds</label>
+                    <input type="radio" name="animal-type" id="tab-bird" value="bird">
+                    <label for="tab-bird">Birds</label>
 
-                    <input class="animal-tabs__input" type="radio" name="animal-type" id="tab-fish" value="fish">
-                    <label class="animal-tabs__tab" for="tab-fish">Fish</label>
+                    <input type="radio" name="animal-type" id="tab-fish" value="fish">
+                    <label for="tab-fish">Fish</label>
                 </fieldset>
 
-                <ul class="animal-list">
-                    <li data-type="mammal">
-                        <a href="sloth-bear.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/2-sloth-bears-walking.jpg" alt="Two sloth bears with shaggy black fur">
-                            <span class="status-pill">Vulnerable</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Sloth Bear</span>
-                                <i class="animal-banner__scientific" lang="la">Melursus ursinus</i>
-                            </span>
-                        </a>
-                    </li>
+                <div class="animal-list">
+                    <a href="sloth-bear.html" class="animal-banner" data-type="mammal">
+                        <img src="Photo%20Album/2-sloth-bears-walking.jpg" alt="Two sloth bears with shaggy black fur">
+                        <span class="status">Vulnerable</span>
+                        <h3>Sloth Bear</h3>
+                        <i lang="la">Melursus ursinus</i>
+                    </a>
 
-                    <li data-type="mammal">
-                        <a href="malayan-tapir.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/malayan-tapir.jpg" alt="A black-and-white Malayan tapir">
-                            <span class="status-pill">Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Malayan Tapir</span>
-                                <i class="animal-banner__scientific" lang="la">Tapirus indicus</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="malayan-tapir.html" class="animal-banner" data-type="mammal">
+                        <img src="Photo%20Album/malayan-tapir.jpg" alt="A black-and-white Malayan tapir">
+                        <span class="status">Endangered</span>
+                        <h3>Malayan Tapir</h3>
+                        <i lang="la">Tapirus indicus</i>
+                    </a>
 
-                    <li data-type="mammal">
-                        <a href="orangutan.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/Male-orangutan.jpg" alt="A Sumatran orangutan with long reddish-orange hair">
-                            <span class="status-pill">Critically Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Sumatran Orangutan</span>
-                                <i class="animal-banner__scientific" lang="la">Pongo abelii</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="orangutan.html" class="animal-banner" data-type="mammal">
+                        <img src="Photo%20Album/Male-orangutan.jpg" alt="A Sumatran orangutan with long reddish-orange hair">
+                        <span class="status">Critically Endangered</span>
+                        <h3>Sumatran Orangutan</h3>
+                        <i lang="la">Pongo abelii</i>
+                    </a>
 
-                    <li data-type="mammal">
-                        <a href="malayan-tiger.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/malayan_tiger banner.jpg" alt="A tiger with orange and black stripes">
-                            <span class="status-pill">Critically Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Tiger</span>
-                                <i class="animal-banner__scientific" lang="la">Panthera tigris jacksoni</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="malayan-tiger.html" class="animal-banner" data-type="mammal">
+                        <img src="Photo%20Album/malayan_tiger%20banner.jpg" alt="A tiger with orange and black stripes">
+                        <span class="status">Critically Endangered</span>
+                        <h3>Tiger</h3>
+                        <i lang="la">Panthera tigris jacksoni</i>
+                    </a>
 
-                    <li data-type="reptile">
-                        <a href="sunda-gharial.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/sunda-gharial-out-of-water-well-kinda.jpg" alt="A Sunda gharial with its long, narrow snout">
-                            <span class="status-pill">Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Sunda Gharial</span>
-                                <i class="animal-banner__scientific" lang="la">Tomistoma schlegelii</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="sunda-gharial.html" class="animal-banner" data-type="reptile">
+                        <img src="Photo%20Album/sunda-gharial-out-of-water-well-kinda.jpg" alt="A Sunda gharial with its long, narrow snout">
+                        <span class="status">Endangered</span>
+                        <h3>Sunda Gharial</h3>
+                        <i lang="la">Tomistoma schlegelii</i>
+                    </a>
 
-                    <li data-type="bird">
-                        <a href="asian-songbird.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/two songbirds.jpg" alt="Two asian songbirds sitting on a branch">
-                            <span class="status-pill">Critically Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Asian Songbird</span>
-                                <i class="animal-banner__scientific" lang="la">Leucopsar rothschildi</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="asian-songbird.html" class="animal-banner" data-type="bird">
+                        <img src="Photo%20Album/two%20songbirds.jpg" alt="Two asian songbirds sitting on a branch">
+                        <span class="status">Critically Endangered</span>
+                        <h3>Asian Songbird</h3>
+                        <i lang="la">Leucopsar rothschildi</i>
+                    </a>
 
-                    <li data-type="bird">
-                        <a href="rhinoceros hornbill.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/rhinoceros-hornbill-hornbilling.jpg" alt="A rhinoceros hornbill showing its orange casque">
-                            <span class="status-pill">Vulnerable</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Rhinoceros Hornbill</span>
-                                <i class="animal-banner__scientific" lang="la">Buceros rhinoceros</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="rhinoceros%20hornbill.html" class="animal-banner" data-type="bird">
+                        <img src="Photo%20Album/rhinoceros-hornbill-hornbilling.jpg" alt="A rhinoceros hornbill showing its orange casque">
+                        <span class="status">Vulnerable</span>
+                        <h3>Rhinoceros Hornbill</h3>
+                        <i lang="la">Buceros rhinoceros</i>
+                    </a>
 
-                    <li data-type="reptile">
-                        <a href="komodo-dragon.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/komod-dragon-walking.jpg" alt="A Komodo dragon walking with its forked tongue out">
-                            <span class="status-pill">Endangered</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Komodo Dragon</span>
-                                <i class="animal-banner__scientific" lang="la">Varanus komodoensis</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="komodo-dragon.html" class="animal-banner" data-type="reptile">
+                        <img src="Photo%20Album/komod-dragon-walking.jpg" alt="A Komodo dragon walking with its forked tongue out">
+                        <span class="status">Endangered</span>
+                        <h3>Komodo Dragon</h3>
+                        <i lang="la">Varanus komodoensis</i>
+                    </a>
 
-                    <li data-type="mammal">
-                        <a href="asian small-clawed otter.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/sea otters standing three.jpg" alt="An Asian small-clawed otter standing on a rock">
-                            <span class="status-pill">Vulnerable</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Asian Small-Clawed Otter</span>
-                                <i class="animal-banner__scientific" lang="la">Aonyx cinereus</i>
-                            </span>
-                        </a>
-                    </li>
+                    <a href="asian%20small-clawed%20otter.html" class="animal-banner" data-type="mammal">
+                        <img src="Photo%20Album/sea%20otters%20standing%20three.jpg" alt="An Asian small-clawed otter standing on a rock">
+                        <span class="status">Vulnerable</span>
+                        <h3>Asian Small-Clawed Otter</h3>
+                        <i lang="la">Aonyx cinereus</i>
+                    </a>
 
-                    <li data-type="fish">
-                        <a href="giant gourami.html" class="animal-banner">
-                            <img class="animal-banner__photo" src="./Photo Album/gourami 1.jpg" alt="A giant gourami swimming underwater">
-                            <span class="status-pill">Least Concern</span>
-                            <span class="animal-banner__text">
-                                <span class="animal-banner__name">Giant Gourami</span>
-                                <i class="animal-banner__scientific" lang="la">Osphronemus goramy</i>
-                            </span>
-                        </a>
-                    </li>
-                </ul>
+                    <a href="giant%20gourami.html" class="animal-banner" data-type="fish">
+                        <img src="Photo%20Album/gourami%201.jpg" alt="A giant gourami swimming underwater">
+                        <span class="status">Least Concern</span>
+                        <h3>Giant Gourami</h3>
+                        <i lang="la">Osphronemus goramy</i>
+                    </a>
+                </div>
             </section>
 
-            <section class="status-scale" aria-labelledby="status-title">
-                <h2 id="status-title" class="section-title">What the <span class="text-orange">status</span> means</h2>
-                <p class="section-intro">Each card shows the animal's conservation status from the IUCN Red List, the global measure of how close a species is to extinction.</p>
+            <section class="status-scale">
+                <h2>What the <span class="text-orange">status</span> means</h2>
+                <p>Each card shows the animal's conservation status from the IUCN Red List, the global measure of how close a species is to extinction.</p>
 
-                <ol class="status-scale__list">
-                    <li class="status-level status-level--lc">
-                        <span class="status-level__number" aria-hidden="true">1</span>
-                        <h3 class="status-level__name">Least Concern</h3>
-                        <p class="status-level__meaning">Widespread and not currently at risk.</p>
+                <ol>
+                    <li>
+                        <h3>Least Concern</h3>
+                        <p>Widespread and not currently at risk.</p>
                     </li>
-                    <li class="status-level status-level--nt">
-                        <span class="status-level__number" aria-hidden="true">2</span>
-                        <h3 class="status-level__name">Near Threatened</h3>
-                        <p class="status-level__meaning">Likely to become threatened soon without protection.</p>
+                    <li>
+                        <h3>Near Threatened</h3>
+                        <p>Likely to become threatened soon without protection.</p>
                     </li>
-                    <li class="status-level status-level--vu">
-                        <span class="status-level__number" aria-hidden="true">3</span>
-                        <h3 class="status-level__name">Vulnerable</h3>
-                        <p class="status-level__meaning">High risk of extinction in the wild.</p>
+                    <li>
+                        <h3>Vulnerable</h3>
+                        <p>High risk of extinction in the wild.</p>
                     </li>
-                    <li class="status-level status-level--en">
-                        <span class="status-level__number" aria-hidden="true">4</span>
-                        <h3 class="status-level__name">Endangered</h3>
-                        <p class="status-level__meaning">Very high risk of extinction in the wild.</p>
+                    <li>
+                        <h3>Endangered</h3>
+                        <p>Very high risk of extinction in the wild.</p>
                     </li>
-                    <li class="status-level status-level--cr">
-                        <span class="status-level__number" aria-hidden="true">5</span>
-                        <h3 class="status-level__name">Critically Endangered</h3>
-                        <p class="status-level__meaning">Extremely high risk of extinction in the wild.</p>
+                    <li>
+                        <h3>Critically Endangered</h3>
+                        <p>Extremely high risk of extinction in the wild.</p>
                     </li>
                 </ol>
             </section>
 
-            <section class="facts" aria-labelledby="facts-title">
-                <h2 id="facts-title" class="section-title">Did you <span class="text-orange">know?</span></h2>
+            <section class="facts">
+                <h2>Did you <span class="text-orange">know?</span></h2>
 
-                <ul class="facts__list">
-                    <li>
-                        <a href="komodo-dragon.html" class="fact-card">
-                            <span class="fact-card__animal">Komodo Dragon</span>
-                            <p class="fact-card__text">Female Komodo dragons can have babies without a male, and every one of those babies is male.</p>
-                            <span class="fact-card__link">Read the dossier <span aria-hidden="true">&rarr;</span></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="asian small-clawed otter.html" class="fact-card">
-                            <span class="fact-card__animal">Asian Small-Clawed Otter</span>
-                            <p class="fact-card__text">Instead of looking for food, these otters hunt by touch, feeling under rocks and through mud with their sensitive paws.</p>
-                            <span class="fact-card__link">Read the dossier <span aria-hidden="true">&rarr;</span></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="sloth-bear.html" class="fact-card">
-                            <span class="fact-card__animal">Sloth Bear</span>
-                            <p class="fact-card__text">Sloth bears suck termites up through a gap in their teeth, so loudly it can be heard from far away.</p>
-                            <span class="fact-card__link">Read the dossier <span aria-hidden="true">&rarr;</span></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="malayan-tapir.html" class="fact-card">
-                            <span class="fact-card__animal">Malayan Tapir</span>
-                            <p class="fact-card__text">It looks a bit like a pig, but the Malayan tapir's closest living relatives are rhinoceroses and horses.</p>
-                            <span class="fact-card__link">Read the dossier <span aria-hidden="true">&rarr;</span></span>
-                        </a>
-                    </li>
-                </ul>
+                <div>
+                    <a href="komodo-dragon.html" class="fact-card">
+                        <h3>Komodo Dragon</h3>
+                        <p>Female Komodo dragons can have babies without a male, and every one of those babies is male.</p>
+                        <span>Read the dossier <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a href="asian%20small-clawed%20otter.html" class="fact-card">
+                        <h3>Asian Small-Clawed Otter</h3>
+                        <p>Instead of looking for food, these otters hunt by touch, feeling under rocks and through mud with their sensitive paws.</p>
+                        <span>Read the dossier <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a href="sloth-bear.html" class="fact-card">
+                        <h3>Sloth Bear</h3>
+                        <p>Sloth bears suck termites up through a gap in their teeth, so loudly it can be heard from far away.</p>
+                        <span>Read the dossier <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                    <a href="malayan-tapir.html" class="fact-card">
+                        <h3>Malayan Tapir</h3>
+                        <p>It looks a bit like a pig, but the Malayan tapir's closest living relatives are rhinoceroses and horses.</p>
+                        <span>Read the dossier <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                </div>
             </section>
         </main>
 
         <footer class="site-footer">
-            <div class="site-footer__content">
-                <div class="site-footer__columns">
-                    <section class="footer-col" aria-labelledby="footer-zoo">
-                        <h2 id="footer-zoo" class="footer-col__title">Fresno Chaffee Zoo</h2>
-                        <address class="footer-col__address">894 W Belmont Ave<br>Fresno, CA 93728</address>
-                        <ul class="footer-col__links">
-                            <li><a href="#">Hours &amp; directions</a></li>
-                            <li><a href="#">Contact us</a></li>
-                            <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
-                        </ul>
-                    </section>
-
-                    <nav class="footer-col" aria-labelledby="footer-quick">
-                        <h2 id="footer-quick" class="footer-col__title">Quick links</h2>
-                        <ul class="footer-col__links">
-                            <li><a href="index.html">Kingdoms of Asia home</a></li>
-                            <li><a href="#">Tickets</a></li>
-                            <li><a href="#">Membership</a></li>
-                        </ul>
-                    </nav>
-
-                    <nav class="footer-col" aria-labelledby="footer-exhibits">
-                        <h2 id="footer-exhibits" class="footer-col__title">Explore more exhibits</h2>
-                        <ul class="footer-col__links">
-                            <li><a href="../african-adventure/index.html">African Adventure</a></li>
-                            <li><a href="../reptile-house/index.html">Reptile House</a></li>
-                            <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
-                            <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
-                            <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
-                        </ul>
-                    </nav>
+            <div>
+                <div>
+                    <h2>Fresno Chaffee Zoo</h2>
+                    <address>894 W Belmont Ave<br>Fresno, CA 93728</address>
+                    <ul>
+                        <li><a href="#">Hours &amp; directions</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
+                    </ul>
                 </div>
 
-                <p class="site-footer__legal">
+                <div>
+                    <h2>Quick links</h2>
+                    <ul>
+                        <li><a href="index.html">Kingdoms of Asia home</a></li>
+                        <li><a href="#">Tickets</a></li>
+                        <li><a href="#">Membership</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Explore more exhibits</h2>
+                    <ul>
+                        <li><a href="../african-adventure/index.html">African Adventure</a></li>
+                        <li><a href="../reptile-house/index.html">Reptile House</a></li>
+                        <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
+                        <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
+                        <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
+                    </ul>
+                </div>
+
+                <p>
                     &copy; 2026 Fresno Chaffee Zoo
                     <span aria-hidden="true">&middot;</span>
                     <a href="#">Photo credits</a>

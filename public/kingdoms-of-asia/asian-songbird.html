@@ -11,23 +11,23 @@
         <link rel="stylesheet" href="style.css">
     </head>
 
-    <body class="page-dossier dossier-styled">
+    <body class="dossier-styled">
         
 
         <header class="site-header">
             <a href="index.html" class="site-logo">
-                <img src="./Photo Album/images.png" alt="Fresno Chaffee Zoo home">
+                <img src="Photo%20Album/images.png" alt="Fresno Chaffee Zoo home">
             </a>
 
-            <nav class="main-nav" aria-label="Main">
-                <ul class="main-nav__list">
-                    <li><a href="#" class="main-nav__link">Visit <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Animals <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Events <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Conservation <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Learning <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Support <span class="chevron" aria-hidden="true"></span></a></li>
-                    <li><a href="#" class="main-nav__link">Blog <span class="chevron" aria-hidden="true"></span></a></li>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Visit</a></li>
+                    <li><a href="#">Animals</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Conservation</a></li>
+                    <li><a href="#">Learning</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Blog</a></li>
                 </ul>
             </nav>
 
@@ -36,29 +36,41 @@
                     <img src="images/icon-accessibility.svg" alt="" width="39" height="39">
                     <span class="visually-hidden">Accessibility</span>
                 </a>
-
                 <a href="#" class="btn btn--tickets">Tickets</a>
                 <a href="#" class="btn btn--membership">Membership</a>
             </div>
         </header>
 
-        <main id="main">
+        <main>
             <div class="dossier-hero">
-                <img class="dossier-hero__photo" src="./Photo Album/two songbirds.jpg" alt="Two brown Asian Songbirds perched on a branch">
+                <img src="./Photo Album/two songbirds.jpg" alt="Two brown Asian Songbirds perched on a branch">
             </div>
 
             <article class="dossier">
-                <header class="dossier__title-block">
-                    <h1 class="dossier__name">Asian Songbird</h1>
-                    <p class="dossier__scientific"><i lang="la">Bali Mynah</i></p>
-                    <img class="paw-prints dossier__paws" src="images/paw-prints.svg" alt="">
+                <header>
+                    <h1>Asian Songbird</h1>
+                    <p><i lang="la">Bali Mynah</i></p>
+                    <div class="paw-trail">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                        <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    </div>
                 </header>
 
-                <aside class="classification-card" aria-labelledby="classification-title">
-                    <img class="classification-card__photo" src="./Photo Album/songbird on tree.jpg" alt="Close up of an orange songbird on a branch">
-                    <div class="classification-card__body">
-                        <h2 id="classification-title" class="classification-card__title">Classification</h2>
-                        <dl class="classification-list">
+                <aside class="sidebar">
+                    <section class="classification">
+                        <img src="./Photo Album/songbird on tree.jpg" alt="Close up of an orange songbird on a branch">
+                        <h2>Classification</h2>
+                        <dl>
                             <div><dt>Kingdom</dt><dd>Animalia</dd></div>
                             <div><dt>Phylum</dt><dd>Chordata</dd></div>
                             <div><dt>Subphylum</dt><dd>Vertebrata</dd></div>
@@ -68,32 +80,32 @@
                             <div><dt>Genus</dt><dd><i lang="la">Leucopsar</i></dd></div>
                             <div><dt>Species</dt><dd><i lang="la">L. rothschildi</i></dd></div>
                         </dl>
-                    </div>
+                    </section>
                 </aside>
 
-                <section class="dossier-section" aria-labelledby="physical-profile">
-                    <h2 id="physical-profile" class="dossier-section__heading">Physical Profile</h2>
-                    <p class="dossier-section__body">They're roughly 25 cm long and can be identified with their almost entirely white plumage with black tips on the wings and tail. Striking bare blue skin around the eye. Long drooping white crest, raised in display. Greyish legs, yellowish bill. The sexes look similar and are hard to tell apart visually, which complicates captive breeding.
+                <section>
+                    <h2>Physical Profile</h2>
+                    <p>They're roughly 25 cm long and can be identified with their almost entirely white plumage with black tips on the wings and tail. Striking bare blue skin around the eye. Long drooping white crest, raised in display. Greyish legs, yellowish bill. The sexes look similar and are hard to tell apart visually, which complicates captive breeding.
                         </p>
                 </section>
 
-                <section class="dossier-section" aria-labelledby="habitat">
-                    <h2 id="habitat" class="dossier-section__heading">Habitat and Geography</h2>
-                    <p class="dossier-section__body">Their habitats consists of dry monsoon forests, savanna woodlands, and scrub.
+                <section>
+                    <h2>Habitat and Geography</h2>
+                    <p>Their habitats consists of dry monsoon forests, savanna woodlands, and scrub.
                         Distribution is endemic to the island of Bali, Indonesia, one of the smallest natural ranges of any bird. The wild population is largely confined to West Bali National Park and nearby reintroduction sites.
                         
                     </p>
                 </section>
 
-                <section class="dossier-section" aria-labelledby="diet">
-                    <h2 id="diet" class="dossier-section__heading">Feeding and Diet</h2>
-                    <p class="dossier-section__body">The Asian Songbirds are omnivores. Diet consists of fruit, seeds, nectar, insects and other invertebrates, occasionally small reptiles. Forages in trees and on the ground, and follows large animals to catch disturbed insects.
+                <section>
+                    <h2>Feeding and Diet</h2>
+                    <p>The Asian Songbirds are omnivores. Diet consists of fruit, seeds, nectar, insects and other invertebrates, occasionally small reptiles. Forages in trees and on the ground, and follows large animals to catch disturbed insects.
                     </p>
                 </section>
 
-                <section class="dossier-section" aria-labelledby="life-history">
-                    <h2 id="life-history" class="dossier-section__heading">Life History Cycle and Breeding Behaviors</h2>
-                    <p class="dossier-section__body">Breeds in the rainy season. Monogamous, with pairs defending a territory around a nest cavity. Nests in tree hollows, sometimes old woodpecker or barbet holes. Clutch typically 2-3 eggs. Incubation roughly 12-15 days, mainly by the female. Both parents feed the chicks. Fledging at roughly 3 weeks.
+                <section>
+                    <h2>Life History Cycle and Breeding Behaviors</h2>
+                    <p>Breeds in the rainy season. Monogamous, with pairs defending a territory around a nest cavity. Nests in tree hollows, sometimes old woodpecker or barbet holes. Clutch typically 2-3 eggs. Incubation roughly 12-15 days, mainly by the female. Both parents feed the chicks. Fledging at roughly 3 weeks.
                         Captive breeding has been central to the species' survival, which links directly to the zoo's own conservation mission and makes a good closing section.
                         </p>
                 </section>
@@ -101,40 +113,38 @@
         </main>
 
         <footer class="site-footer">
-            <div class="site-footer__content">
-                <div class="site-footer__columns">
-                    <section class="footer-col" aria-labelledby="footer-zoo">
-                        <h2 id="footer-zoo" class="footer-col__title">Fresno Chaffee Zoo</h2>
-                        <address class="footer-col__address">894 W Belmont Ave<br>Fresno, CA 93728</address>
-                        <ul class="footer-col__links">
-                            <li><a href="#">Hours &amp; directions</a></li>
-                            <li><a href="#">Contact us</a></li>
-                            <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
-                        </ul>
-                    </section>
-
-                    <nav class="footer-col" aria-labelledby="footer-quick">
-                        <h2 id="footer-quick" class="footer-col__title">Quick links</h2>
-                        <ul class="footer-col__links">
-                            <li><a href="index.html">Kingdoms of Asia home</a></li>
-                            <li><a href="#">Tickets</a></li>
-                            <li><a href="#">Membership</a></li>
-                        </ul>
-                    </nav>
-
-                    <nav class="footer-col" aria-labelledby="footer-exhibits">
-                        <h2 id="footer-exhibits" class="footer-col__title">Explore more exhibits</h2>
-                        <ul class="footer-col__links">
-                            <li><a href="../african-adventure/index.html">African Adventure</a></li>
-                            <li><a href="../reptile-house/index.html">Reptile House</a></li>
-                            <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
-                            <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
-                            <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
-                        </ul>
-                    </nav>
+            <div>
+                <div>
+                    <h2>Fresno Chaffee Zoo</h2>
+                    <address>894 W Belmont Ave<br>Fresno, CA 93728</address>
+                    <ul>
+                        <li><a href="#">Hours &amp; directions</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
+                    </ul>
                 </div>
 
-                <p class="site-footer__legal">
+                <div>
+                    <h2>Quick links</h2>
+                    <ul>
+                        <li><a href="index.html">Kingdoms of Asia home</a></li>
+                        <li><a href="#">Tickets</a></li>
+                        <li><a href="#">Membership</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Explore more exhibits</h2>
+                    <ul>
+                        <li><a href="../african-adventure/index.html">African Adventure</a></li>
+                        <li><a href="../reptile-house/index.html">Reptile House</a></li>
+                        <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
+                        <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
+                        <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
+                    </ul>
+                </div>
+
+                <p>
                     &copy; 2026 Fresno Chaffee Zoo
                     <span aria-hidden="true">&middot;</span>
                     <a href="#">Photo credits</a>

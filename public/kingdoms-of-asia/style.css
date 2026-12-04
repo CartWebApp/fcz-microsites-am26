@@ -1,50 +1,30 @@
 :root {
     /* ---------- Colors: brand ---------- */
     --color-orange: #F68B1F;
-    --color-orange-bright: #FF8400;
     --color-orange-dark: #C96800;
     --color-orange-light: #FBB874;
     --color-cream: #FEF3E9;
-    --color-cream-dark: #FBEEE3;
-    --color-green: #A1C04C;
 
     /* ---------- Colors: neutrals ---------- */
     --color-white: #FFFFFF;
     --color-black: #000000;
     --color-text: #21080B;
-    --color-text-scientific: #D7D7D7;
-
-    /* ---------- Colors: overlays ---------- */
-    --overlay-hero: rgba(0, 0, 0, 0.6);
-    --overlay-card: rgba(0, 0, 0, 0.5);
-    --overlay-card-active: rgba(0, 0, 0, 0.72);
-    --color-pill-bg: rgba(76, 76, 76, 0.6);
-
-    /* ---------- Colors: by role ---------- */
-    --color-button-primary: var(--color-orange-bright);
-    --color-bg-animal-page: var(--color-cream);
-    --color-status-conservation: var(--color-orange-dark);
-
-    /* ---------- Typography ---------- */
-    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-imprima: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     /* ---------- Spacing ---------- */
-    --space-xs: 0.5rem;   /* 8px */
-    --space-sm: 1rem;     /* 16px */
-    --space-md: 1.5rem;   /* 24px */
-    --space-lg: 2rem;     /* 32px */
-    --space-xl: 2.5rem;   /* 40px */
+    --space-xs: 0.5rem;
+    /* 8px */
+    --space-sm: 1rem;
+    /* 16px */
+    --space-md: 1.5rem;
+    /* 24px */
+    --space-lg: 2rem;
+    /* 32px */
+    --space-xl: 2.5rem;
+    /* 40px */
 
     /* ---------- Layout ---------- */
-    --page-gutter: 56px;
-    --content-max: 1328px;
-    --card-size: 400px;
-    --radius-sm: 4px;     /* corner rounding is off site-wide for now; */
-    --radius-md: 6px;     
-    --radius-lg: 8px;
+    --margin: 56px;
 }
-
 
 /* ----------------------------------------------------------------------------Base & Utilities-------------------------------------------------------------------------------- */
 
@@ -56,7 +36,7 @@
 
 body {
     margin: 0;
-    font-family: var(--font-inter);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--color-text);
 }
 
@@ -76,7 +56,7 @@ img {
 }
 
 .text-orange {
-    color: var(--color-orange-bright);
+    color: #FF8400;
 }
 
 :focus-visible {
@@ -84,15 +64,16 @@ img {
     outline-offset: 2px;
 }
 
-/* Full-bleed photo with a dark overlay on top (hero + animal cards) */
+/* The photo (z-index -2) and dark overlay (-1) sit under the text. isolation: apparently isolate keeps those
+   negative layers inside the box, so they don't drop behind the page background. i'm sad */
 .home-hero,
 .animal-banner {
     position: relative;
     isolation: isolate;
 }
 
-.home-hero__photo,
-.animal-banner__photo {
+.home-hero>img,
+.animal-banner>img {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -112,10 +93,9 @@ img {
 .animals,
 .status-scale,
 .facts {
-    max-width: calc(var(--content-max) + 2 * var(--page-gutter));
+    max-width: calc(1328px + 2 * var(--margin));
     margin-inline: auto;
 }
-
 
 /* ----------------------------------------------------------------------------Buttons-------------------------------------------------------------------------------- */
 
@@ -129,35 +109,36 @@ img {
     white-space: nowrap;
 }
 
-.btn--tickets    { background: var(--color-orange); }
-.btn--membership { background: var(--color-green); }
+.btn--tickets {
+    background: var(--color-orange);
+}
+
+.btn--membership {
+    background: #A1C04C;
+}
 
 .btn--cta {
     align-self: flex-start;
     margin-top: var(--space-md);
     padding: var(--space-md) var(--space-sm);
-    background: var(--color-button-primary);
+    background: #FF8400;
     font-size: clamp(22px, 2.8vw, 40px);
     text-transform: uppercase;
 }
 
-
 /* ----------------------------------------------------------------------------Site Header-------------------------------------------------------------------------------- */
 
 .site-header {
-    position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
     grid-template-areas:
         "logo actions"
         "logo nav";
-    align-content: center;
     column-gap: var(--space-lg);
     row-gap: var(--space-xs);
     padding: var(--space-sm) var(--space-sm) var(--space-xs) 31px;
 }
 
-/* Header logo*/
 .site-logo {
     grid-area: logo;
     width: 160px;
@@ -187,7 +168,7 @@ img {
     align-self: start;
 }
 
-.main-nav__list {
+.main-nav ul {
     display: flex;
     flex-wrap: wrap;
     margin: 0;
@@ -195,7 +176,7 @@ img {
     list-style: none;
 }
 
-.main-nav__link {
+.main-nav a {
     display: flex;
     align-items: center;
     padding-left: var(--space-xs);
@@ -206,14 +187,15 @@ img {
     text-decoration: none;
 }
 
-.main-nav__link:hover {
+.main-nav a:hover {
     color: var(--color-orange-dark);
 }
 
-.chevron {
+.main-nav a::after {
+    content: "";
     width: 43px;
     height: 43px;
-    margin: -10px 0 -10px -8px; 
+    margin: -10px 0 -10px -8px;
     background: url("images/icon-dropdown.svg") center / contain no-repeat;
 }
 
@@ -224,46 +206,38 @@ img {
     height: 43px;
 }
 
-
-
 /* ----------------------------------------------------------------------------Main Landing Page-------------------------------------------------------------------------------- */
 
-/* ---------- Hero ---------- */
-
 .home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
     min-height: 810px;
-    padding: 78px var(--space-sm) var(--space-xl) 42.5%;   /* text column starts at 612/1440 */
-    overflow: hidden;
+    padding: 78px var(--space-sm) var(--space-xl) 42.5%;
     color: var(--color-white);
 }
 
 .home-hero::after {
-    background: var(--overlay-hero);
+    background: rgba(0, 0, 0, 0.6);
 }
 
-.home-hero__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-}
-
-.home-hero__title {
+.home-hero h1 {
     margin: 0;
     font-size: clamp(48px, 5.5vw, 80px);
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1;
     text-transform: uppercase;
 }
 
-.home-hero__subtitle {
-    max-width: 722px;
+.home-hero p {
+    max-width: 800px;
     margin: 0;
     font-size: clamp(22px, 2.8vw, 40px);
 }
 
 /* ---------- Paw prints ---------- */
 
-.home-hero__paws {
+.paws {
     position: absolute;
     right: 126px;
     bottom: 28px;
@@ -271,21 +245,52 @@ img {
     height: 218px;
 }
 
-.paw-prints__paw {
+.paws img {
     position: absolute;
     width: 69px;
     height: 69px;
     transform: rotate(56deg);
 }
 
-.paw-prints__paw:nth-child(1) { left: 13.4px;  top: 107.8px; }
-.paw-prints__paw:nth-child(2) { left: 304.9px; top: 13.4px; }
-.paw-prints__paw:nth-child(3) { left: 225.9px; top: 115.4px; }
-.paw-prints__paw:nth-child(4) { left: 304.9px; top: 88.4px; }
-.paw-prints__paw:nth-child(5) { left: 227.9px; top: 39.4px; }
-.paw-prints__paw:nth-child(6) { left: 93.9px;  top: 135.4px; }
-.paw-prints__paw:nth-child(7) { left: 158.9px; top: 89.4px; }
-.paw-prints__paw:nth-child(8) { left: 84.9px;  top: 61.4px; }
+.paws img:nth-child(1) {
+    left: 13.4px;
+    top: 107.8px;
+}
+
+.paws img:nth-child(2) {
+    left: 304.9px;
+    top: 13.4px;
+}
+
+.paws img:nth-child(3) {
+    left: 225.9px;
+    top: 115.4px;
+}
+
+.paws img:nth-child(4) {
+    left: 304.9px;
+    top: 88.4px;
+}
+
+.paws img:nth-child(5) {
+    left: 227.9px;
+    top: 39.4px;
+}
+
+.paws img:nth-child(6) {
+    left: 93.9px;
+    top: 135.4px;
+}
+
+.paws img:nth-child(7) {
+    left: 158.9px;
+    top: 89.4px;
+}
+
+.paws img:nth-child(8) {
+    left: 84.9px;
+    top: 61.4px;
+}
 
 /* ---------- Animal tabs ---------- */
 
@@ -296,19 +301,19 @@ img {
     display: flex;
     gap: var(--space-xs);
     margin: 0;
-    padding: var(--space-md) var(--page-gutter) var(--space-sm);
+    padding: var(--space-md) var(--margin) var(--space-sm);
     border: 0;
     background: var(--color-white);
 }
 
-/* Real radio buttons (keyboard + screen reader friendly), hidden; the labels are what you see and click */
-.animal-tabs__input {
+/* The radios stay in the page so keyboards and screen readers can use them; only the labels are visible */
+.animal-tabs input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
-.animal-tabs__tab {
+.animal-tabs label {
     padding: 10px var(--space-md);
     border: 2px solid var(--color-orange);
     font-weight: 600;
@@ -317,25 +322,24 @@ img {
     transition: background-color 0.2s;
 }
 
-.animal-tabs__tab:hover {
+.animal-tabs label:hover {
     background: color-mix(in srgb, var(--color-orange) 15%, var(--color-white));
 }
 
-.animal-tabs__input:checked + .animal-tabs__tab {
+.animal-tabs input:checked+label {
     color: var(--color-black);
     background: var(--color-orange);
 }
 
-.animal-tabs__input:focus-visible + .animal-tabs__tab {
+.animal-tabs input:focus-visible+label {
     outline: 3px solid var(--color-text);
     outline-offset: 2px;
 }
 
-/* Filter: hide cards that don't match the checked tab */
-.animals:has(#tab-mammal:checked) .animal-list > li:not([data-type="mammal"]),
-.animals:has(#tab-reptile:checked) .animal-list > li:not([data-type="reptile"]),
-.animals:has(#tab-bird:checked) .animal-list > li:not([data-type="bird"]),
-.animals:has(#tab-fish:checked) .animal-list > li:not([data-type="fish"]) {
+.animals:has(#tab-mammal:checked) .animal-banner:not([data-type="mammal"]),
+.animals:has(#tab-reptile:checked) .animal-banner:not([data-type="reptile"]),
+.animals:has(#tab-bird:checked) .animal-banner:not([data-type="bird"]),
+.animals:has(#tab-fish:checked) .animal-banner:not([data-type="fish"]) {
     display: none;
 }
 
@@ -344,39 +348,38 @@ img {
 .animal-list {
     display: flex;
     gap: var(--space-md);
-    margin: 0;
-    padding: 12px var(--page-gutter) var(--space-lg);   /* top room so the hover grow isn't clipped */
-    list-style: none;
+    padding: 12px var(--margin) var(--space-lg);
+    /* top room so the hover grow isn't clipped */
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-gutter);
-    scrollbar-width: thin;
+    scroll-padding-inline: var(--margin);
     scrollbar-color: var(--color-orange) transparent;
 }
 
-.animal-list > li {
-    flex: 0 0 var(--card-size);
-    scroll-snap-align: start;
-    animation: card-in 0.35s ease-out both;   /* replays whenever a tab reveals the card */
-}
-
-@keyframes card-in {
-    from { opacity: 0; transform: translateY(12px); }
-}
-
 .animal-banner {
+    flex: 0 0 400px;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 2px;
     aspect-ratio: 1 / 1;
     padding: var(--space-lg);
     color: var(--color-white);
     text-decoration: none;
+    animation: card-in 0.35s ease-out backwards;
+    /* replays when a tab shows the card again or when you switch tabs because it's cool */
     transition: transform 0.2s ease-out;
 }
 
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
 .animal-banner::after {
-    background: var(--overlay-card);
+    background: rgba(0, 0, 0, 0.5);
     transition: background-color 0.2s;
 }
 
@@ -389,60 +392,62 @@ img {
 .animal-banner:hover::after,
 .animal-banner:focus-visible::after,
 .animal-banner:active::after {
-    background: var(--overlay-card-active);
+    background: rgba(0, 0, 0, 0.72);
 }
 
-.status-pill {
+.status {
     align-self: flex-start;
+    margin-bottom: auto;
+    /* pushes the name to the bottom of the card */
     padding: 4px 10px;
-    background: var(--color-pill-bg);
+    background: rgba(76, 76, 76, 0.6);
     font-weight: 500;
     text-transform: uppercase;
     color: var(--color-orange);
 }
 
-.animal-banner__text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.animal-banner__name {
+.animal-banner h3 {
+    margin: 0;
     font-size: 30px;
     font-weight: 600;
     text-transform: uppercase;
 }
 
-.animal-banner__scientific {
+.animal-banner i {
     font-size: 18px;
-    color: var(--color-text-scientific);
+    color: #D7D7D7;
 }
 
-/* Accessibility, not screen size: turns off animations for people who ask their device to reduce motion */
+/* Accessibility, not screen size: turns off animations for people who ask their device to reduce motion, do I get extra points? */
 @media (prefers-reduced-motion: reduce) {
-    .animal-list > li { animation: none; }
+    .animal-banner {
+        animation: none;
+    }
+
     .animal-banner,
     .animal-banner::after,
-    .animal-tabs__tab { transition: none; }
+    .animal-tabs label {
+        transition: none;
+    }
 }
-
 
 /* ---------- Shared section headings ---------- */
 
 .status-scale,
 .facts {
-    padding: var(--space-xl) var(--page-gutter);
+    padding: var(--space-xl) var(--margin);
 }
 
-.section-title {
+.status-scale h2,
+.facts h2 {
     margin: 0 0 var(--space-sm);
     font-size: 40px;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.1;
     text-transform: uppercase;
 }
 
-.section-intro {
+.status-scale>p {
     max-width: 60ch;
     margin: 0 0 var(--space-lg);
     font-size: 18px;
@@ -451,64 +456,81 @@ img {
 
 /* ---------- Conservation status scale ---------- */
 
-.status-scale__list {
+.status-scale ol {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: level;
 }
 
-.status-level {
+.status-scale li {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
     padding: var(--space-md);
+    counter-increment: level;
 }
 
-.status-level--lc { background: var(--color-cream); }
-.status-level--nt { background: var(--color-orange-light); }
-.status-level--vu { background: var(--color-orange); }
-.status-level--en { background: var(--color-orange-dark); color: var(--color-white); }
-.status-level--cr { background: var(--color-text);        color: var(--color-white); }
-
-.status-level__number {
+/* The big 1–5, counted by CSS so the HTML doesn't repeat the list's own numbering */
+.status-scale li::before {
+    content: counter(level);
     font-size: 56px;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1;
 }
 
-.status-level__name {
+.status-scale li:nth-child(1) {
+    background: var(--color-cream);
+}
+
+.status-scale li:nth-child(2) {
+    background: var(--color-orange-light);
+}
+
+.status-scale li:nth-child(3) {
+    background: var(--color-orange);
+}
+
+.status-scale li:nth-child(4) {
+    background: var(--color-orange-dark);
+    color: var(--color-white);
+}
+
+.status-scale li:nth-child(5) {
+    background: var(--color-text);
+    color: var(--color-white);
+}
+
+.status-scale h3 {
     margin: 0;
-    font-size: 20px;
+    font-size: 24px;
     text-transform: uppercase;
 }
 
-.status-level__meaning {
+.status-scale li p {
     margin: 0;
     line-height: 1.4;
 }
 
 /* ---------- Did you know? facts ---------- */
 
-.facts__list {
+.facts>div {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: var(--space-md);
-    margin: var(--space-lg) 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: var(--space-lg);
 }
 
 .fact-card {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    height: 100%;
     padding: var(--space-md);
     border-top: 6px solid var(--color-orange);
-    background: var(--color-bg-animal-page);
+    background: var(--color-cream);
     color: var(--color-text);
     text-decoration: none;
     transition: background-color 0.2s;
@@ -519,29 +541,29 @@ img {
     background: color-mix(in srgb, var(--color-orange) 20%, var(--color-white));
 }
 
-.fact-card__animal {
+.fact-card h3 {
+    margin: 0;
     font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--color-status-conservation);
+    color: var(--color-orange-dark);
 }
 
-.fact-card__text {
+.fact-card p {
     margin: 0;
     font-size: 20px;
     line-height: 1.4;
 }
 
-.fact-card__link {
-    margin-top: auto;               /* pinned to the bottom so the links line up */
+.fact-card>span {
+    margin-top: auto;
+    /* pinned to the bottom so the links line up */
     font-weight: 600;
     color: var(--color-black);
 }
 
-
 /* ----------------------------------------------------------------------------Site Footer-------------------------------------------------------------------------------- */
 
-/* Two parts: a 200px band of triangles on top, then a solid orange block holding the links */
 .site-footer {
     position: relative;
     padding-top: 200px;
@@ -555,7 +577,8 @@ img {
     top: 0;
     left: 0;
     right: 0;
-    height: 201px;                  /* 1px overlap so no hairline shows between band and block */
+    height: 201px;
+    /* 1px overlap so no hairline shows between band and block */
 }
 
 /* Dark slope: bottom-left, top-right, bottom-right */
@@ -570,33 +593,29 @@ img {
     clip-path: polygon(0 18.5%, 100% 100%, 0 100%);
 }
 
-.site-footer__content {
-    position: relative;
-    padding: var(--space-xl) max(var(--page-gutter), calc((100% - var(--content-max)) / 2)) var(--space-md);
-    background: var(--color-orange-light);
-}
-
-.site-footer__columns {
+.site-footer>div {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
-    gap: var(--space-xl);
+    gap: var(--space-md) var(--space-xl);
+    padding: var(--space-xl) max(var(--margin), calc((100% - 1328px) / 2)) var(--space-md);
+    background: var(--color-orange-light);
 }
 
-.footer-col__title {
+.site-footer h2 {
     margin: 0 0 var(--space-xs);
     font-size: 14px;
     font-weight: 700;
     text-transform: uppercase;
 }
 
-.footer-col__address {
+.site-footer address {
     margin-bottom: var(--space-xs);
     font-style: normal;
     line-height: 1.4;
 }
 
-.footer-col__links {
+.site-footer ul {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -605,21 +624,24 @@ img {
 
 .site-footer a {
     color: inherit;
+    text-decoration: none;
 }
 
 .site-footer a:hover {
+    text-decoration: underline;
+    font-style: italic;
     text-decoration-thickness: 2px;
 }
 
-.site-footer__legal {
-    margin: var(--space-md) 0 0;
+.site-footer p {
+    margin: 0;
+    grid-column: 1 / -1;
     padding-top: var(--space-sm);
     border-top: 1px solid rgba(0, 0, 0, 0.3);
     font-size: 14px;
     font-weight: 600;
     text-align: center;
 }
-
 
 /* ----------------------------------------------------------------------------Animal Pages -------------------------------------------------------------------------------- */
 
@@ -636,9 +658,10 @@ img {
     left: 0;
     width: 100%;
     height: 1188px;
-    max-height: calc(100% - 705px); /* never runs past the bottom of a short page */
+    max-height: calc(100% - 705px);
+    /* never runs past the bottom of a short page. this was a lot of work for something someone won't notice*/
     z-index: -1;
-    background: var(--color-cream-dark);
+    background: #FBEEE3;
     clip-path: polygon(100% 55.2%, 0 0, 0 81.3%, 34.2% 100%, 100% 74.7%);
 }
 
@@ -658,181 +681,233 @@ img {
     overflow: hidden;
 }
 
-.dossier-styled .dossier-hero__photo {
+.dossier-styled .dossier-hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 75%;
-    transform: scaleX(-1);          /* mirrored, like the Figma frame, so the dragon sits on the left */
+    transform: scaleX(-1);
+    /* mirrored, you learn something everyday*/
 }
 
 .dossier-styled .dossier-hero::after {
     content: "";
     position: absolute;
-    inset: 0 0 -2px;                /* runs past the bottom (hidden by the hero) so no photo line shows */
+    inset: 0 0 -2px;
+    /* runs past the bottom (hidden by the hero) so no photo line shows */
     background: var(--color-white);
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 /* ---------- Name + paw trail, sitting on the white part of the hero ---------- */
 
-.dossier-styled .dossier__title-block {
+.dossier-styled .dossier>header {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     height: 260px;
     padding: 122px 285px 0 0;
-    font-family: var(--font-imprima);
+    font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     text-align: right;
-    pointer-events: none;
 }
 
-.dossier-styled .dossier__name {
+.dossier-styled .dossier h1 {
     margin: 0;
     font-size: 40px;
     font-weight: 400;
 }
 
-.dossier-styled .dossier__scientific {
+.dossier-styled .dossier>header p {
     margin: 4px -95px 0 0;
     font-size: 25px;
 }
 
-.dossier-styled .dossier__scientific::before { content: "("; }
-.dossier-styled .dossier__scientific::after  { content: ")"; }
+.dossier-styled .dossier>header p::before {
+    content: "(";
+}
+/* There must be a better way, it's so the scientific name is italicized but the parentheses are not */
+.dossier-styled .dossier>header p::after {
+    content: ")";
+}
 
-.dossier-styled .paw-trail__paw {
+.dossier-styled .paw-trail img {
     position: absolute;
     width: 26px;
     height: 26px;
-    filter: brightness(0);          /* the paw icon is white; this makes it black */
-    transform: rotate(var(--turn, 90deg));
+    filter: brightness(0);
+    /* the paw icon is white; this makes it black because it's a photo */
+    transform: rotate(90deg);
 }
 
-.dossier-styled .paw-trail__paw:nth-child(1)  { left: 55.6%; top: 232px; }
-.dossier-styled .paw-trail__paw:nth-child(2)  { left: 58.3%; top: 216px; }
-.dossier-styled .paw-trail__paw:nth-child(3)  { left: 62.5%; top: 234px; }
-.dossier-styled .paw-trail__paw:nth-child(4)  { left: 65.3%; top: 218px; }
-.dossier-styled .paw-trail__paw:nth-child(5)  { left: 69.4%; top: 232px; }
-.dossier-styled .paw-trail__paw:nth-child(6)  { left: 72.2%; top: 216px; }
-.dossier-styled .paw-trail__paw:nth-child(7)  { right: 164px; top: 200px; --turn: 60deg; }
-.dossier-styled .paw-trail__paw:nth-child(8)  { right: 144px; top: 168px; --turn: 60deg; }
-.dossier-styled .paw-trail__paw:nth-child(9)  { right: 104px; top: 148px; --turn: 60deg; }
-.dossier-styled .paw-trail__paw:nth-child(10) { right: 84px;  top: 116px; --turn: 60deg; }
-.dossier-styled .paw-trail__paw:nth-child(11) { right: 44px;  top: 96px;  --turn: 60deg; }
-.dossier-styled .paw-trail__paw:nth-child(12) { right: 24px;  top: 64px;  --turn: 60deg; }
+.dossier-styled .paw-trail img:nth-child(1) {
+    left: 55.6%;
+    top: 232px;
+}
 
-/* ---------- Body: text sections on the left, cards floated to the right ---------- */
+.dossier-styled .paw-trail img:nth-child(2) {
+    left: 58.3%;
+    top: 216px;
+}
+
+.dossier-styled .paw-trail img:nth-child(3) {
+    left: 62.5%;
+    top: 234px;
+}
+
+.dossier-styled .paw-trail img:nth-child(4) {
+    left: 65.3%;
+    top: 218px;
+}
+
+.dossier-styled .paw-trail img:nth-child(5) {
+    left: 69.4%;
+    top: 232px;
+}
+
+.dossier-styled .paw-trail img:nth-child(6) {
+    left: 72.2%;
+    top: 216px;
+}
+
+.dossier-styled .paw-trail img:nth-child(7) {
+    right: 164px;
+    top: 200px;
+}
+
+.dossier-styled .paw-trail img:nth-child(8) {
+    right: 144px;
+    top: 168px;
+}
+
+.dossier-styled .paw-trail img:nth-child(9) {
+    right: 104px;
+    top: 148px;
+}
+
+.dossier-styled .paw-trail img:nth-child(10) {
+    right: 84px;
+    top: 116px;
+}
+
+.dossier-styled .paw-trail img:nth-child(11) {
+    right: 44px;
+    top: 96px;
+}
+
+.dossier-styled .paw-trail img:nth-child(12) {
+    right: 24px;
+    top: 64px;
+}
+
+.dossier-styled .paw-trail img:nth-child(n+7) {
+    transform: rotate(60deg);
+}
+
+/* ---------- Body: text on the left, cards to the right ---------- */
 
 .dossier-styled .dossier {
-    display: flow-root;             /* contains the floated sidebar */
+    display: flow-root;
+    /* contains the floated sidebar */
     padding: 27px 45px var(--space-xl) 31px;
-    font-family: var(--font-imprima);
+    font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Floating (instead of a grid row span) lets the sidebar be any height without
-   opening gaps between the text sections */
-.dossier-styled .dossier__sidebar,
-.dossier-styled .dossier > .classification-card {
+   opening gaps between the text sections, i'm forgetting this tomorrow.*/
+.dossier-styled .sidebar {
     float: right;
     width: 413px;
     margin: 48px 0 var(--space-lg) var(--space-xl);
 }
 
-.dossier-styled .dossier-section {
+.dossier-styled .dossier>section {
     max-width: 796px;
     margin-bottom: var(--space-md);
 }
 
-.dossier-styled .dossier-section__heading {
+.dossier-styled .dossier>section h2 {
     margin: 0 0 var(--space-xs);
     font-size: 40px;
     font-weight: 400;
 }
 
-.dossier-styled .dossier-section__body {
+.dossier-styled .dossier>section p {
     margin: 0;
     padding-left: 20px;
     font-size: 24px;
 }
 
-.dossier-styled .dossier-section__body + .dossier-section__body {
+.dossier-styled .dossier>section p+p {
     margin-top: 0.75em;
 }
 
-/* ---------- Quick facts card ---------- */
+/* ---------- Sidebar cards ---------- */
+
+.dossier-styled .sidebar section {
+    background: var(--color-white);
+}
+
+.dossier-styled .sidebar h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
 
 .dossier-styled .quick-facts {
     margin-bottom: var(--space-lg);
     padding: var(--space-md) var(--space-lg) var(--space-sm);
     border-top: 6px solid var(--color-orange);
-    background: var(--color-white);
 }
 
-.dossier-styled .quick-facts__title {
+.dossier-styled .quick-facts h2 {
     margin: 0 0 var(--space-sm);
-    font-size: 26px;
-    font-weight: 400;
 }
 
-.dossier-styled .fact-list {
+.dossier-styled .quick-facts dl {
     margin: 0;
 }
 
-.dossier-styled .fact-list dt {
-    font-family: var(--font-inter);
+.dossier-styled .quick-facts dt {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-status-conservation);
+    color: var(--color-orange-dark);
 }
 
-.dossier-styled .fact-list dd {
+.dossier-styled .quick-facts dd {
     margin: 4px 0 var(--space-sm);
     font-size: 20px;
     line-height: 1.35;
 }
 
-/* ---------- Classification card ---------- */
-
-.dossier-styled .classification-card {
-    background: var(--color-white);
-}
-
-.dossier-styled .classification-card__photo {
+.dossier-styled .classification img {
     width: 100%;
-    height: 279px;
+    height: 280px;
     object-fit: cover;
 }
 
-.dossier-styled .classification-card__body {
-    padding: var(--space-md) var(--space-lg) var(--space-lg) 58px;
-}
-
-.dossier-styled .classification-card__title {
-    margin: 0 0 var(--space-sm);
-    font-size: 26px;
-    font-weight: 400;
-}
-
-.dossier-styled .classification-list {
+.dossier-styled .classification h2 {
     margin: 0;
-    padding-left: 43px;
+    padding: var(--space-md) var(--space-lg) var(--space-sm) 58px;
+}
+
+.dossier-styled .classification dl {
+    margin: 0;
+    padding: 0 var(--space-lg) var(--space-lg) 101px;
     font-size: 24px;
 }
 
-.dossier-styled .classification-list div {
+.dossier-styled .classification dl div {
     display: flex;
     gap: 0.3em;
 }
 
-.dossier-styled .classification-list dt::after {
+.dossier-styled .classification dt::after {
     content: ":";
 }
 
-.dossier-styled .classification-list dd {
+.dossier-styled .classification dd {
     margin: 0;
 }
-

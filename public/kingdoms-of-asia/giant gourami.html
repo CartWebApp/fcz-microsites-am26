@@ -14,25 +14,23 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="page-dossier dossier-styled">
+<body class="dossier-styled">
     
 
     <header class="site-header">
         <a href="index.html" class="site-logo">
-            <img src="./Photo Album/images.png" alt="Fresno Chaffee Zoo home">
+            <img src="Photo%20Album/images.png" alt="Fresno Chaffee Zoo home">
         </a>
 
-        <nav class="main-nav" aria-label="Main">
-            <ul class="main-nav__list">
-                <li><a href="#" class="main-nav__link">Visit <span class="chevron" aria-hidden="true"></span></a></li>
-                <li><a href="#" class="main-nav__link">Animals <span class="chevron" aria-hidden="true"></span></a></li>
-                <li><a href="#" class="main-nav__link">Events <span class="chevron" aria-hidden="true"></span></a></li>
-                <li><a href="#" class="main-nav__link">Conservation <span class="chevron" aria-hidden="true"></span></a>
-                </li>
-                <li><a href="#" class="main-nav__link">Learning <span class="chevron" aria-hidden="true"></span></a>
-                </li>
-                <li><a href="#" class="main-nav__link">Support <span class="chevron" aria-hidden="true"></span></a></li>
-                <li><a href="#" class="main-nav__link">Blog <span class="chevron" aria-hidden="true"></span></a></li>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Visit</a></li>
+                <li><a href="#">Animals</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Conservation</a></li>
+                <li><a href="#">Learning</a></li>
+                <li><a href="#">Support</a></li>
+                <li><a href="#">Blog</a></li>
             </ul>
         </nav>
 
@@ -41,31 +39,43 @@
                 <img src="images/icon-accessibility.svg" alt="" width="39" height="39">
                 <span class="visually-hidden">Accessibility</span>
             </a>
-
             <a href="#" class="btn btn--tickets">Tickets</a>
             <a href="#" class="btn btn--membership">Membership</a>
         </div>
     </header>
 
-    <main id="main">
+    <main>
         <div class="dossier-hero">
-            <img class="dossier-hero__photo" src="./Photo Album/gourami 1.jpg"
+            <img src="./Photo Album/gourami 1.jpg"
                 alt="A Gaint gourami swimming in the water">
         </div>
 
         <article class="dossier">
-            <header class="dossier__title-block">
-                <h1 class="dossier__name">Giant Gourami</h1>
-                <p class="dossier__scientific"><i lang="la">Osphronemus goramy</i></p>
-                <img class="paw-prints dossier__paws" src="images/paw-prints.svg" alt="">
+            <header>
+                <h1>Giant Gourami</h1>
+                <p><i lang="la">Osphronemus goramy</i></p>
+                <div class="paw-trail">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                    <img src="images/paw-print.svg" alt="" width="69" height="69">
+                </div>
             </header>
 
-            <aside class="classification-card" aria-labelledby="classification-title">
-                <img class="classification-card__photo" src="./Photo Album/albino gourami.jpg"
-                    alt="Close-up of a Giant gourami's scaly head">
-                <div class="classification-card__body">
-                    <h2 id="classification-title" class="classification-card__title">Classification</h2>
-                    <dl class="classification-list">
+            <aside class="sidebar">
+                <section class="classification">
+                    <img src="./Photo Album/albino gourami.jpg"
+                        alt="Close-up of a Giant gourami's scaly head">
+                    <h2>Classification</h2>
+                    <dl>
                         <div>
                             <dt>Kingdom</dt>
                             <dd>Animalia</dd>
@@ -99,36 +109,36 @@
                             <dd><i lang="la">O. goramy</i></dd>
                         </div>
                     </dl>
-                </div>
+                </section>
             </aside>
 
-            <section class="dossier-section" aria-labelledby="physical-profile">
-                <h2 id="physical-profile" class="dossier-section__heading">Physical Profile</h2>
-                <p class="dossier-section__body">Size: up to roughly 70 cm, one of the largest gouramis.
+            <section>
+                <h2>Physical Profile</h2>
+                <p>Size: up to roughly 70 cm, one of the largest gouramis.
                     Identification markings: deep, laterally compressed oval body. Juveniles have banding that fades
                     with age; adults become plainer silver-grey to brownish. Adults develop a pronounced forehead hump.
                     The pelvic fins are modified into long thread-like feelers used to sense the surroundings, a
                     distinctive and easily illustrated feature.</p>
             </section>
 
-            <section class="dossier-section" aria-labelledby="habitat">
-                <h2 id="habitat" class="dossier-section__heading">Habitat and Geography</h2>
-                <p class="dossier-section__body">Habitat: slow-moving and standing fresh water - swamps, lakes, large
+            <section>
+                <h2>Habitat and Geography</h2>
+                <p>Habitat: slow-moving and standing fresh water - swamps, lakes, large
                     rivers and flooded forest. Tolerates low-oxygen water.
                     Distribution: native to Southeast Asia. The precise native range is debated because of a long
                     history of farming and introduction.</p>
             </section>
 
-            <section class="dossier-section" aria-labelledby="diet">
-                <h2 id="diet" class="dossier-section__heading">Feeding and Diet</h2>
-                <p class="dossier-section__body">Omnivore, and notably more herbivorous as an adult than most gouramis.
+            <section>
+                <h2>Feeding and Diet</h2>
+                <p>Omnivore, and notably more herbivorous as an adult than most gouramis.
                     Eats aquatic plants, fruit that falls into the water, insects, crustaceans, smaller fish and
                     carrion.</p>
             </section>
 
-            <section class="dossier-section" aria-labelledby="life-history">
-                <h2 id="life-history" class="dossier-section__heading">Life History Cycle and Breeding Behaviors</h2>
-                <p class="dossier-section__body">A bubble-nest builder, like others in its family, but unusually the
+            <section>
+                <h2>Life History Cycle and Breeding Behaviors</h2>
+                <p>A bubble-nest builder, like others in its family, but unusually the
                     giant gourami also incorporates plant material, producing a more substantial nest than a pure bubble
                     raft. The male builds the nest near the surface. The eggs float because they are lighter than water.
                     The male guards the nest and the young. Egg-laying is prolific.</p>
@@ -137,40 +147,38 @@
     </main>
 
     <footer class="site-footer">
-        <div class="site-footer__content">
-            <div class="site-footer__columns">
-                <section class="footer-col" aria-labelledby="footer-zoo">
-                    <h2 id="footer-zoo" class="footer-col__title">Fresno Chaffee Zoo</h2>
-                    <address class="footer-col__address">894 W Belmont Ave<br>Fresno, CA 93728</address>
-                    <ul class="footer-col__links">
-                        <li><a href="#">Hours &amp; directions</a></li>
-                        <li><a href="#">Contact us</a></li>
-                        <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
-                    </ul>
-                </section>
-
-                <nav class="footer-col" aria-labelledby="footer-quick">
-                    <h2 id="footer-quick" class="footer-col__title">Quick links</h2>
-                    <ul class="footer-col__links">
-                        <li><a href="index.html">Kingdoms of Asia home</a></li>
-                        <li><a href="#">Tickets</a></li>
-                        <li><a href="#">Membership</a></li>
-                    </ul>
-                </nav>
-
-                <nav class="footer-col" aria-labelledby="footer-exhibits">
-                    <h2 id="footer-exhibits" class="footer-col__title">Explore more exhibits</h2>
-                    <ul class="footer-col__links">
-                        <li><a href="../african-adventure/index.html">African Adventure</a></li>
-                        <li><a href="../reptile-house/index.html">Reptile House</a></li>
-                        <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
-                        <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
-                        <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
-                    </ul>
-                </nav>
+        <div>
+            <div>
+                <h2>Fresno Chaffee Zoo</h2>
+                <address>894 W Belmont Ave<br>Fresno, CA 93728</address>
+                <ul>
+                    <li><a href="#">Hours &amp; directions</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="https://www.fresnochaffeezoo.org/">fresnochaffeezoo.org</a></li>
+                </ul>
             </div>
 
-            <p class="site-footer__legal">
+            <div>
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="index.html">Kingdoms of Asia home</a></li>
+                    <li><a href="#">Tickets</a></li>
+                    <li><a href="#">Membership</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Explore more exhibits</h2>
+                <ul>
+                    <li><a href="../african-adventure/index.html">African Adventure</a></li>
+                    <li><a href="../reptile-house/index.html">Reptile House</a></li>
+                    <li><a href="../roo-walkabout/index.html">Roo Walkabout</a></li>
+                    <li><a href="../sea-lion-cove/index.html">Sea Lion Cove</a></li>
+                    <li><a href="../stingray-bay/index.html">Stingray Bay</a></li>
+                </ul>
+            </div>
+
+            <p>
                 &copy; 2026 Fresno Chaffee Zoo
                 <span aria-hidden="true">&middot;</span>
                 <a href="#">Photo credits</a>
