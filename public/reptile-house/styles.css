@@ -50,7 +50,7 @@ h1, h2, h3 {
     color: #1C3B2B;
 }
 
-.animal-section {
+#cards img {
     background-color: white;
     border: 1px solid #ddd;
     margin: 20px 0;
