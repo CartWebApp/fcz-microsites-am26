@@ -970,3 +970,15 @@ img {
 .dossier-styled .classification dd {
     margin: 0;
 }
+
+@media screen and (max-width: 768px) {
+    .dossier {
+        display: grid;
+        
+    }
+    
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    
+}
