@@ -753,7 +753,7 @@ img {
     left: 0;
     right: 0;
     height: 260px;
-    padding: 230px 285px 0 0;
+    padding: 200px 285px 0 0;
     font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     text-align: right;
 }
@@ -971,4 +971,29 @@ img {
 
 .dossier-styled .classification dd {
     margin: 0;
+}
+
+@media (max-width: 768px) {
+    .dossier-styled .dossier>header {
+        height: 260px;
+        padding: 275px 220px 0 0;
+    }
+    
+    .dossier-styled .dossier h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 400;
+    }
+    
+    .dossier-styled .dossier h1.long-name {
+        max-width: 8.75em;
+        margin-left: auto;
+        font-size: 30px;
+        text-wrap: balance;
+    }
+    
+    .dossier-styled .dossier>header p {
+        margin: 4px -45px 0 0;
+        font-size: 20px;
+    }
 }
