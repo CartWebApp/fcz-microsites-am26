@@ -9,8 +9,9 @@ body {
     height: 30rem;
     object-fit: cover;
     border-radius: 0 0 0 50%;
-    display: grid;
-    grid: 1fr / 1fr;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
 }
 
 .fcz-header-container {
