@@ -4,7 +4,19 @@ body {
     margin: 0;
 }
 
+#home-summary {
+    display: flex;
+    margin-bottom: 15%;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.info-container {
+
+}
+
 .home-turtle {
+    order: 2;
     justify-self: flex-end;
     align-self: flex-end;
     width: 40rem;
@@ -13,19 +25,10 @@ body {
     border-radius: 0 0 0 50%;
 }
 
-.info-container {
-    display: grid;
-    grid: repeat(1, 1fr) / repeat(1, 1fr);
-}
-
-.info {
-
-}
-
 .fcz-nav-list {
     display: flex;
     flex-direction: row;
-    gap: 7em;
+    gap: .5em;
     align-items: center;
 }
 
@@ -33,7 +36,6 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
-    /*grid: repeat(5, auto) / repeat(5, 1fr);*/
 }
 
 .card-container {
@@ -95,12 +97,18 @@ a {
 }
 
 .nav-text {
-    padding: 0;
+    padding: 3em;
     margin: 0;
     gap: 0;
-    font-size: 125%;
+    font-size: 150%;
 }
 
 .nav-text:hover {
+    background-color: #F68B1F;
     text-decoration: underline;
+    transition: ease-in 250ms;
+}
+
+summary {
+    font-size: large;
 }
