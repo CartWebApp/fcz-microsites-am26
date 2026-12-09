@@ -686,16 +686,18 @@ img {
 .dossier-styled .dossier-hero img {
     width: 100%;
     height: 100%;
-    object-fit: cover;     
+    object-fit: cover;
 }
+
 .songbird {
     object-position: center 20%;
 }
 
 .rhinoceros-hornbill {
     object-position: center 20%;
-    transform: scaleX(-1); 
+    transform: scaleX(-1);
 }
+
 .sunda-gharial {
     transform: scaleX(-1);
     object-position: center 60%;
@@ -712,7 +714,7 @@ img {
 .sea-otter {
     transform: scaleX(-1);
     object-position: center 15%;
-    
+
 }
 
 .malayan-tiger {
@@ -726,13 +728,15 @@ img {
 }
 
 .sloth-bear {
-   object-position: center 10%;
+    object-position: center 10%;
 }
+
 .sloth-hero {
     transform: scaleX(-1);
 }
+
 .orangutan {
-    transform: scaleX(-1);  
+    transform: scaleX(-1);
     object-position: center 10%;
 }
 
@@ -779,6 +783,7 @@ img {
 .dossier-styled .dossier>header p::before {
     content: "(";
 }
+
 /* There must be a better way, it's so the scientific name is italicized but the parentheses are not */
 .dossier-styled .dossier>header p::after {
     content: ")";
@@ -974,26 +979,108 @@ img {
 }
 
 @media (max-width: 768px) {
+    :root {
+        --margin: 32px;
+    }
+
+    .home-hero {
+        min-height: 700px;
+    }
+
+    .paws {
+        scale: 0.75;
+        transform-origin: bottom right;
+    }
+
+    .animal-banner {
+        flex-basis: 320px;
+    }
+
     .dossier-styled .dossier>header {
-        height: 260px;
-        padding: 275px 220px 0 0;
+        padding: 250px 110px 0 0;
     }
-    
+
     .dossier-styled .dossier h1 {
-        margin: 0;
         font-size: 40px;
-        font-weight: 400;
     }
-    
+
     .dossier-styled .dossier h1.long-name {
-        max-width: 8.75em;
-        margin-left: auto;
         font-size: 30px;
-        text-wrap: balance;
     }
-    
+
     .dossier-styled .dossier>header p {
-        margin: 4px -45px 0 0;
+        margin-right: 0;
+        font-size: 20px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(1) {
+        right: 537px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(2) {
+        right: 478px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(3) {
+        right: 426px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(4) {
+        right: 366px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(5) {
+        right: 308px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(6) {
+        right: 249px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(7) {
+        right: 191px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(8) {
+        right: 137px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(9) {
+        right: 87px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(10) {
+        right: 48px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(11) {
+        right: 35px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(12) {
+        right: 5px;
+    }
+
+    .dossier-styled .sidebar {
+        float: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        align-items: start;
+        gap: var(--space-lg);
+        width: auto;
+        margin: var(--space-md) 0 var(--space-xl);
+    }
+
+    .dossier-styled .quick-facts {
+        margin-bottom: 0;
+    }
+
+    .dossier-styled .classification h2 {
+        padding-left: var(--space-lg);
+    }
+
+    .dossier-styled .classification dl {
+        padding: 0 var(--space-md) var(--space-lg) 56px;
         font-size: 20px;
     }
 }
