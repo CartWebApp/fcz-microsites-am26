@@ -30,8 +30,10 @@ body {
 }
 
 .home-card {
-    display: grid;
-    grid: repeat(5, auto) / repeat(5, 1fr);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    /*grid: repeat(5, auto) / repeat(5, 1fr);*/
 }
 
 .card-container {
@@ -42,32 +44,29 @@ body {
 
 .card {
     object-fit: cover;
+    position: relative;
     width: 100%;
     height: 100%;
 }
 
-.card-text {
-    color: wheat;
+.text-overlay {
+    color: white;
     font-size: ;
-    opacity: 1;
+    opacity: 0;
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: center;
-    
     margin: 0 0 0;
-    font-size: 1.25rem;
+    font-size: 4rem;
 }
 
-.card-container:hover {
-    filter: blur(2px);
-    transition: ease-in 250ms;
-}
-
-.card-text:hover {
-    filter: blur(0px);
+.text-overlay:hover {
+    backdrop-filter: blur(2px);
     opacity: 1;
+    transition: ease-in 250ms;
 }
 
 footer {
