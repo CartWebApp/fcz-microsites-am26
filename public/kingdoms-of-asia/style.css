@@ -174,7 +174,7 @@ img {
     margin: 0;
     padding: 0;
     list-style: none;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
 .main-nav a {
@@ -1083,4 +1083,12 @@ img {
         padding: 0 var(--space-md) var(--space-lg) 56px;
         font-size: 20px;
     }
+    
+    .main-nav ul li:nth-child(7) {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    
 }
