@@ -1206,4 +1206,33 @@ img {
         padding: 0 var(--space-md) var(--space-lg) 56px;
         font-size: 20px;
     }
+
+    .dossier-styled .dossier {
+        display: grid;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: 600px;
+    }
+
+    .dossier-styled .dossier>section h2 {
+        font-size: 25px;
+    }
+
+    .dossier-styled .dossier>section p {
+        font-size: 15px;
+    }
+
+    .dossier-styled .dossier>header {
+        left: 100px;
+    }
+
+    .dossier-styled .dossier h1 {
+        font-size: 25px;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    
 }
