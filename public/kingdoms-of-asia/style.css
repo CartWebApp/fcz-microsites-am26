@@ -877,6 +877,7 @@ img {
     /* contains the floated sidebar */
     padding: 27px 45px var(--space-xl) 31px;
     font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
 }
 
 /* Floating (instead of a grid row span) lets the sidebar be any height without
@@ -888,7 +889,7 @@ img {
 }
 
 .dossier-styled .dossier>section {
-    max-width: 796px;
+    max-width: 1796px;
     margin-bottom: var(--space-md);
 }
 
