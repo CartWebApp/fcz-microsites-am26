@@ -1,55 +1,100 @@
-body { 
-    background: #eafdb8;
+body {
+    background-color: #F6F3EC;
+    color: #222222;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
 }
 
-nav {
-    width: auto;
-    padding: 1rem 5%;
-    border-bottom: 1px solid;
-    backdrop-filter: blur(15px);
-    margin-bottom: 2rem;
+header.fcz-site-header {
+    background-color: #1C3B2B;
+    padding: 10px 20px;
+}
 
+.fcz-header-container {
     display: flex;
-    align-items: baseline;
     justify-content: space-between;
+    align-items: center;
 }
 
 .fcz-logo {
-    margin-right: auto;
-    width: 18%;
+    height: 40px;
 }
 
-.fcz-nav-list {
-    list-style: none;
+header.fcz-main-nav{
     display: flex;
-    gap: 2rem;
+    
 }
 
-.fcz-nav-list li a {
-    position: relative;
-    font-size: 1.05rem;
-    font-weight: 500;
+.fcz-main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.fcz-main-nav a {
+    color: white;
     text-decoration: none;
-    color: black;
-    transition: 0.5ms;
-    cursor: pointer;
 }
-
-.fcz-nav-list li a:hover {
-    color: rgb(0, 0, 0);
+.fcz-main-nav a.active {
+    font-weight: bold;
     text-decoration: underline;
 }
 
-#cards img{
-    width: 500px;
-    height: 350px;
+.content-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
 }
 
-#cards{
-    display: flex;
-    justify-content: space-around;
-    flex-direction: row;
-    gap: 50px;
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: #1C3B2B;
+}
+
+.animal-section {
+    background-color: white;
+    border: 1px solid #ddd;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    width: 80%;
+}
+
+.fast-facts {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-top: 10px;
+}
+
+.fast-facts li {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.did-you-know {
+    background-color: #E5A83B;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+footer {
+    background-color: #1C3B2B;
+    color: white;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 14px;
 }
 
 
