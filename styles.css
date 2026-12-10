@@ -2,17 +2,33 @@
 
 body {
     margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 #home-summary {
     display: flex;
-    margin-bottom: 15%;
+    background-color: #F68B1F;
+    margin-bottom: 5%;
     flex-direction: row;
     justify-content: space-between;
 }
 
-.info-container {
+.nav-text {
+    padding: 3em;
+    margin: 0;
+    gap: 0;
+    font-size: 150%;
+}
 
+.nav-text:hover {
+    background-color: #F68B1F;
+    text-decoration: underline;
+    transition: ease-in 250ms;
+}
+
+
+.info-container {
+    
 }
 
 .home-turtle {
@@ -23,6 +39,24 @@ body {
     height: 30rem;
     object-fit: cover;
     border-radius: 0 0 0 50%;
+    margin: none;
+}
+
+.info {
+    text-wrap: wrap;
+    font-size: 1.5em;
+    margin-left: 12%;
+    margin-right: 12%;
+}
+
+.title {
+    font-size: 2.5em;
+    margin-left: 12%;
+    margin-right: 12%;
+}
+
+#time {
+    font-size: 2.5em;
 }
 
 .fcz-nav-list {
@@ -32,7 +66,7 @@ body {
     align-items: center;
 }
 
-.home-card {
+.home-cards {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
@@ -66,7 +100,7 @@ body {
 }
 
 .text-overlay:hover {
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(4px);
     opacity: 1;
     transition: ease-in 250ms;
 }
@@ -79,12 +113,8 @@ footer {
     background-image:url(homepage-images/home-kodragon.png);
     background-size: cover;
     background-position: center;
-    padding: 15%;
+    padding: 12%;
     margin: 0;
-}
-
-.fcz-logo {
-    
 }
 
 ul {
@@ -94,19 +124,6 @@ ul {
 a {
     text-decoration: none;
     color:#000000;
-}
-
-.nav-text {
-    padding: 3em;
-    margin: 0;
-    gap: 0;
-    font-size: 150%;
-}
-
-.nav-text:hover {
-    background-color: #F68B1F;
-    text-decoration: underline;
-    transition: ease-in 250ms;
 }
 
 summary {
