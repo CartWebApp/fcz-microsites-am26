@@ -20,17 +20,13 @@ body {
     flex-direction: row;
     gap: .5em;
     align-items: center;
+    justify-content: space-around;
     margin: .5rem;
     padding: 0%;
 }
 
 .fcz-logo-link {
     margin-right: 5%;
-    padding: 0;
-}
-
-.fcz-logo {
-    padding: 0;
 }
 
 .nav-text {
@@ -45,16 +41,11 @@ body {
     background-color: #F68B1F;
 }
 
-
-.info-container {
-    
-}
-
 .banner {
     background-image:url(homepage-images/home-kodragon.png);
     background-size: cover;
     background-position: center;
-    padding: 12%;
+    padding: 11%;
     margin: 0;
 }
 
