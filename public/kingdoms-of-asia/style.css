@@ -1,0 +1,1239 @@
+:root {
+    /* ---------- Colors: brand ---------- */
+    --color-orange: #F68B1F;
+    --color-orange-dark: #C96800;
+    --color-orange-light: #FBB874;
+    --color-cream: #FEF3E9;
+
+    /* ---------- Colors: neutrals ---------- */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-text: #21080B;
+
+    /* ---------- Spacing ---------- */
+    --space-xs: 0.5rem;
+    /* 8px */
+    --space-sm: 1rem;
+    /* 16px */
+    --space-md: 1.5rem;
+    /* 24px */
+    --space-lg: 2rem;
+    /* 32px */
+    --space-xl: 2.5rem;
+    /* 40px */
+
+    /* ---------- Layout ---------- */
+    --margin: 56px;
+}
+
+/* ----------------------------------------------------------------------------Base & Utilities-------------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--color-text);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.text-orange {
+    color: #FF8400;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+}
+
+/* The photo (z-index -2) and dark overlay (-1) sit under the text. isolation: apparently isolate keeps those
+   negative layers inside the box, so they don't drop behind the page background. i'm sad */
+.home-hero,
+.animal-banner {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-hero>img,
+.animal-banner>img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-hero::after,
+.animal-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.animals,
+.status-scale,
+.facts {
+    max-width: calc(1328px + 2 * var(--margin));
+    margin-inline: auto;
+}
+
+/* ----------------------------------------------------------------------------Buttons-------------------------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 600;
+    color: var(--color-black);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn--tickets {
+    background: var(--color-orange);
+}
+
+.btn--membership {
+    background: #A1C04C;
+}
+
+.btn--cta {
+    align-self: flex-start;
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-sm);
+    background: #FF8400;
+    font-size: clamp(22px, 2.8vw, 40px);
+    text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------------------Site Header-------------------------------------------------------------------------------- */
+
+.site-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "logo actions"
+        "logo nav";
+    column-gap: var(--space-lg);
+    row-gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-sm) var(--space-xs) 31px;
+}
+
+.site-logo {
+    grid-area: logo;
+    width: 160px;
+}
+
+.site-logo img {
+    width: 100%;
+}
+
+.header-actions {
+    grid-area: actions;
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-header .btn {
+    padding: 5px var(--space-xs);
+    border-bottom: 4px solid var(--color-black);
+    font-size: 24px;
+}
+
+.main-nav {
+    grid-area: nav;
+    align-self: start;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    justify-content: flex-start;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    padding-left: var(--space-xs);
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-black);
+    text-decoration: none;
+}
+
+.main-nav a:hover {
+    color: var(--color-orange-dark);
+}
+
+.main-nav a::after {
+    content: "";
+    width: 43px;
+    height: 43px;
+    margin: -10px 0 -10px -8px;
+    background: url("images/icon-dropdown.svg") center / contain no-repeat;
+}
+
+.accessibility-link {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+}
+
+/* ----------------------------------------------------------------------------Main Landing Page-------------------------------------------------------------------------------- */
+
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-height: 810px;
+    padding: 78px var(--space-sm) var(--space-xl) 42.5%;
+    color: var(--color-white);
+}
+
+.home-hero::after {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.home-hero h1 {
+    margin: 0;
+    font-size: clamp(48px, 5.5vw, 80px);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.home-hero p {
+    max-width: 800px;
+    margin: 0;
+    font-size: clamp(22px, 2.8vw, 40px);
+}
+
+/* ---------- Paw prints ---------- */
+
+.paws {
+    position: absolute;
+    right: 126px;
+    bottom: 28px;
+    width: 388px;
+    height: 218px;
+}
+
+.paws img {
+    position: absolute;
+    width: 69px;
+    height: 69px;
+    transform: rotate(56deg);
+}
+
+.paws img:nth-child(1) {
+    left: 13.4px;
+    top: 107.8px;
+}
+
+.paws img:nth-child(2) {
+    left: 304.9px;
+    top: 13.4px;
+}
+
+.paws img:nth-child(3) {
+    left: 225.9px;
+    top: 115.4px;
+}
+
+.paws img:nth-child(4) {
+    left: 304.9px;
+    top: 88.4px;
+}
+
+.paws img:nth-child(5) {
+    left: 227.9px;
+    top: 39.4px;
+}
+
+.paws img:nth-child(6) {
+    left: 93.9px;
+    top: 135.4px;
+}
+
+.paws img:nth-child(7) {
+    left: 158.9px;
+    top: 89.4px;
+}
+
+.paws img:nth-child(8) {
+    left: 84.9px;
+    top: 61.4px;
+}
+
+/* ---------- Animal tabs ---------- */
+
+.animal-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: var(--space-md) var(--margin) var(--space-sm);
+    border: 0;
+    background: var(--color-white);
+}
+
+/* The radios stay in the page so keyboards and screen readers can use them; only the labels are visible */
+.animal-tabs input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.animal-tabs label {
+    padding: 10px var(--space-md);
+    border: 2px solid var(--color-orange);
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.animal-tabs label:hover {
+    background: color-mix(in srgb, var(--color-orange) 15%, var(--color-white));
+}
+
+.animal-tabs input:checked+label {
+    color: var(--color-black);
+    background: var(--color-orange);
+}
+
+.animal-tabs input:focus-visible+label {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+.animals:has(#tab-mammal:checked) .animal-banner:not([data-type="mammal"]),
+.animals:has(#tab-reptile:checked) .animal-banner:not([data-type="reptile"]),
+.animals:has(#tab-bird:checked) .animal-banner:not([data-type="bird"]),
+.animals:has(#tab-fish:checked) .animal-banner:not([data-type="fish"]) {
+    display: none;
+}
+
+/* ---------- Animal cards ---------- */
+
+.animal-list {
+    display: flex;
+    gap: var(--space-md);
+    padding: 12px var(--margin) var(--space-lg);
+    /* top room so the hover grow isn't clipped */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    scrollbar-color: var(--color-orange) transparent;
+}
+
+.animal-banner {
+    flex: 0 0 400px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    aspect-ratio: 1 / 1;
+    padding: var(--space-lg);
+    color: var(--color-white);
+    text-decoration: none;
+    animation: card-in 0.35s ease-out backwards;
+    /* replays when a tab shows the card again or when you switch tabs because it's cool */
+    transition: transform 0.2s ease-out;
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.animal-banner::after {
+    background: rgba(0, 0, 0, 0.5);
+    transition: background-color 0.2s;
+}
+
+.animal-banner:hover,
+.animal-banner:focus-visible,
+.animal-banner:active {
+    transform: scale(1.03);
+}
+
+.animal-banner:hover::after,
+.animal-banner:focus-visible::after,
+.animal-banner:active::after {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+.status {
+    align-self: flex-start;
+    margin-bottom: auto;
+    /* pushes the name to the bottom of the card */
+    padding: 4px 10px;
+    background: rgba(76, 76, 76, 0.6);
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-orange);
+}
+
+.animal-banner h3 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.animal-banner i {
+    font-size: 18px;
+    color: #D7D7D7;
+}
+
+/* Accessibility, not screen size: turns off animations for people who ask their device to reduce motion, do I get extra points? */
+@media (prefers-reduced-motion: reduce) {
+    .animal-banner {
+        animation: none;
+    }
+
+    .animal-banner,
+    .animal-banner::after,
+    .animal-tabs label {
+        transition: none;
+    }
+}
+
+/* ---------- Shared section headings ---------- */
+
+.status-scale,
+.facts {
+    padding: var(--space-xl) var(--margin);
+}
+
+.status-scale h2,
+.facts h2 {
+    margin: 0 0 var(--space-sm);
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.status-scale>p {
+    max-width: 60ch;
+    margin: 0 0 var(--space-lg);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* ---------- Conservation status scale ---------- */
+
+.status-scale ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: level;
+}
+
+.status-scale li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    counter-increment: level;
+}
+
+/* The big 1–5, counted by CSS so the HTML doesn't repeat the list's own numbering */
+.status-scale li::before {
+    content: counter(level);
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.status-scale li:nth-child(1) {
+    background: var(--color-cream);
+}
+
+.status-scale li:nth-child(2) {
+    background: var(--color-orange-light);
+}
+
+.status-scale li:nth-child(3) {
+    background: var(--color-orange);
+}
+
+.status-scale li:nth-child(4) {
+    background: var(--color-orange-dark);
+    color: var(--color-white);
+}
+
+.status-scale li:nth-child(5) {
+    background: var(--color-text);
+    color: var(--color-white);
+}
+
+.status-scale h3 {
+    margin: 0;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+.status-scale li p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ---------- Did you know? facts ---------- */
+
+.facts>div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.fact-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-top: 6px solid var(--color-orange);
+    background: var(--color-cream);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.fact-card:hover,
+.fact-card:focus-visible {
+    background: color-mix(in srgb, var(--color-orange) 20%, var(--color-white));
+}
+
+.fact-card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-orange-dark);
+}
+
+.fact-card p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.fact-card>span {
+    margin-top: auto;
+    /* pinned to the bottom so the links line up */
+    font-weight: 600;
+    color: var(--color-black);
+}
+
+/* ----------------------------------------------------------------------------Site Footer-------------------------------------------------------------------------------- */
+
+.site-footer {
+    position: relative;
+    padding-top: 200px;
+    color: var(--color-black);
+}
+
+.site-footer::before,
+.site-footer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 201px;
+    /* 1px overlap so no hairline shows between band and block */
+}
+
+/* Dark slope: bottom-left, top-right, bottom-right */
+.site-footer::before {
+    background: var(--color-orange);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+/* Light triangle: partway down the left edge, bottom-right, bottom-left */
+.site-footer::after {
+    background: var(--color-orange-light);
+    clip-path: polygon(0 18.5%, 100% 100%, 0 100%);
+}
+
+.site-footer>div {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-xl);
+    padding: var(--space-xl) max(var(--margin), calc((100% - 1328px) / 2)) var(--space-md);
+    background: var(--color-orange-light);
+}
+
+.site-footer h2 {
+    margin: 0 0 var(--space-xs);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.site-footer address {
+    margin-bottom: var(--space-xs);
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.6;
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    font-style: italic;
+    text-decoration-thickness: 2px;
+}
+
+.site-footer p {
+    margin: 0;
+    grid-column: 1 / -1;
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgba(0, 0, 0, 0.3);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------------------------Animal Pages -------------------------------------------------------------------------------- */
+
+.dossier-styled {
+    position: relative;
+    background: var(--color-cream);
+}
+
+/* Slightly darker diagonal band behind the text; header (132px) + hero (500px) + 313px = where it starts */
+.dossier-styled::before {
+    content: "";
+    position: absolute;
+    top: 945px;
+    left: 0;
+    width: 100%;
+    height: 1188px;
+    max-height: calc(100% - 945px);
+    /* never runs past the bottom of a short page. this was a lot of work for something someone won't notice*/
+    z-index: -1;
+    background: #FBEEE3;
+    clip-path: polygon(100% 55.2%, 0 0, 0 81.3%, 34.2% 100%, 100% 74.7%);
+}
+
+.dossier-styled .site-header {
+    background: var(--color-white);
+}
+
+.dossier-styled main {
+    position: relative;
+}
+
+/* ---------- Hero: photo with a white slanted edge ---------- */
+
+.dossier-styled .dossier-hero {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+.dossier-styled .dossier-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.songbird {
+    object-position: center 20%;
+}
+
+.rhinoceros-hornbill {
+    object-position: center 20%;
+    transform: scaleX(-1);
+}
+
+.sunda-gharial {
+    transform: scaleX(-1);
+    object-position: center 60%;
+}
+
+.giant-gourami {
+    object-position: center 60%;
+}
+
+.komodo-dragon {
+    object-position: center 12%;
+}
+
+.sea-otter {
+    transform: scaleX(-1);
+    object-position: center 15%;
+
+}
+
+.malayan-tiger {
+    object-position: center 50%;
+    transform: scaleX(-1);
+}
+
+.malayan-tapir {
+    object-position: start 30%;
+    zoom: 500%;
+}
+
+.sloth-bear {
+    object-position: center 10%;
+}
+
+.sloth-hero {
+    transform: scaleX(-1);
+}
+
+.orangutan {
+    transform: scaleX(-1);
+    object-position: center 10%;
+}
+
+.dossier-styled .dossier-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2px;
+    /* runs past the bottom (hidden by the hero) so no photo line shows */
+    background: var(--color-white);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Name + paw trail---------- */
+
+.dossier-styled .dossier>header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 260px;
+    padding: 200px 285px 0 0;
+    font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-align: right;
+}
+
+.dossier-styled .dossier h1 {
+    margin: 0;
+    font-size: 56px;
+    font-weight: 400;
+}
+
+.dossier-styled .dossier h1.long-name {
+    max-width: 8.75em;
+    margin-left: auto;
+    font-size: 40px;
+    text-wrap: balance;
+}
+
+.dossier-styled .dossier>header p {
+    margin: 4px -95px 0 0;
+    font-size: 32px;
+}
+
+.dossier-styled .dossier>header p::before {
+    content: "(";
+}
+
+/* There must be a better way, it's so the scientific name is italicized but the parentheses are not */
+.dossier-styled .dossier>header p::after {
+    content: ")";
+}
+
+.dossier-styled .paw-trail img {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    filter: brightness(0);
+    /* the paw icon is white; this makes it black because it's a photo */
+}
+
+.dossier-styled .paw-trail img:nth-child(1) {
+    right: 898px;
+    top: 439px;
+    transform: rotate(73deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(2) {
+    right: 801px;
+    top: 425px;
+    transform: rotate(71deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(3) {
+    right: 714px;
+    top: 378px;
+    transform: rotate(73deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(4) {
+    right: 616px;
+    top: 378px;
+    transform: rotate(85deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(5) {
+    right: 520px;
+    top: 359px;
+    transform: rotate(90deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(6) {
+    right: 423px;
+    top: 377px;
+    transform: rotate(90deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(7) {
+    right: 328px;
+    top: 384px;
+    transform: rotate(112deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(8) {
+    right: 239px;
+    top: 429px;
+    transform: rotate(94deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(9) {
+    right: 157px;
+    top: 391px;
+    transform: rotate(34deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(10) {
+    right: 92px;
+    top: 316px;
+    transform: rotate(23deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(11) {
+    right: 71px;
+    top: 220px;
+    transform: rotate(22deg);
+}
+
+.dossier-styled .paw-trail img:nth-child(12) {
+    right: 21px;
+    top: 135px;
+    transform: rotate(17deg);
+}
+
+
+/* ---------- Body: text on the left, cards to the right ---------- */
+
+.dossier-styled .dossier {
+    display: flow-root;
+    /* contains the floated sidebar */
+    padding: 27px 45px var(--space-xl) 31px;
+    font-family: 'Imprima', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+}
+
+/* Floating (instead of a grid row span) lets the sidebar be any height without
+   opening gaps between the text sections, i'm forgetting this tomorrow.*/
+.dossier-styled .sidebar {
+    float: right;
+    width: 413px;
+    margin: 48px 0 var(--space-lg) var(--space-xl);
+}
+
+.dossier-styled .dossier>section {
+    max-width: 1796px;
+    margin-bottom: var(--space-md);
+}
+
+.dossier-styled .dossier>section h2 {
+    margin: 0 0 var(--space-xs);
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.dossier-styled .dossier>section p {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 24px;
+}
+
+.dossier-styled .dossier>section p+p {
+    margin-top: 0.75em;
+}
+
+/* ---------- Sidebar cards ---------- */
+
+.dossier-styled .sidebar section {
+    background: var(--color-white);
+}
+
+.dossier-styled .sidebar h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.dossier-styled .quick-facts {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md) var(--space-lg) var(--space-sm);
+    border-top: 6px solid var(--color-orange);
+}
+
+.dossier-styled .quick-facts h2 {
+    margin: 0 0 var(--space-sm);
+}
+
+.dossier-styled .quick-facts dl {
+    margin: 0;
+}
+
+.dossier-styled .quick-facts dt {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-orange-dark);
+}
+
+.dossier-styled .quick-facts dd {
+    margin: 4px 0 var(--space-sm);
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.dossier-styled .classification img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.dossier-styled .classification h2 {
+    margin: 0;
+    padding: var(--space-md) var(--space-lg) var(--space-sm) 58px;
+}
+
+.dossier-styled .classification dl {
+    margin: 0;
+    padding: 0 var(--space-lg) var(--space-lg) 101px;
+    font-size: 24px;
+}
+
+.dossier-styled .classification dl div {
+    display: flex;
+    gap: 0.3em;
+}
+
+.dossier-styled .classification dt::after {
+    content: ":";
+}
+
+.dossier-styled .classification dd {
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --margin: 32px;
+    }
+
+    .home-hero {
+        min-height: 700px;
+    }
+
+    .paws {
+        scale: 0.75;
+        transform-origin: bottom right;
+    }
+
+    .animal-banner {
+        flex-basis: 320px;
+    }
+
+    .dossier-styled .dossier>header {
+        padding: 250px 110px 0 0;
+    }
+
+    .dossier-styled .dossier h1 {
+        font-size: 40px;
+    }
+
+    .dossier-styled .dossier h1.long-name {
+        font-size: 30px;
+    }
+
+    .dossier-styled .dossier>header p {
+        margin-right: 0;
+        font-size: 20px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(1) {
+        right: 537px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(2) {
+        right: 478px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(3) {
+        right: 426px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(4) {
+        right: 366px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(5) {
+        right: 308px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(6) {
+        right: 249px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(7) {
+        right: 191px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(8) {
+        right: 137px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(9) {
+        right: 87px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(10) {
+        right: 48px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(11) {
+        right: 35px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(12) {
+        right: 5px;
+    }
+
+    .dossier-styled .sidebar {
+        float: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        align-items: start;
+        width: auto;
+        margin: var(--space-md) 0 var(--space-xl);
+    }
+
+    .dossier-styled .quick-facts {
+        margin-bottom: 0;
+    }
+
+    .dossier-styled .classification h2 {
+        padding-left: var(--space-lg);
+    }
+
+    .dossier-styled .classification dl {
+        padding: 0 var(--space-md) var(--space-lg) 56px;
+        font-size: 20px;
+    }
+    
+    .main-nav ul li:nth-child(7) {
+        display: none;
+    }
+
+    .dossier-styled .dossier {
+        display: grid;
+    }
+
+    .dossier-styled .sidebar {
+        display: grid;
+        grid-template-columns: 600px;
+        gap: 30px;
+    }
+
+    .dossier-styled .dossier>section h2 {
+        font-size: 25px;
+    }
+
+    .dossier-styled .dossier>section p {
+        font-size: 15px;
+    }
+
+    .dossier-styled .dossier>header {
+        left: 100px;
+    }
+
+    .dossier-styled .dossier h1 {
+        font-size: 25px;
+    }
+
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --margin: 40px;
+    }
+
+    .home-hero {
+        min-height: 700px;
+    }
+
+    .paws {
+        scale: 0.75;
+        transform-origin: bottom right;
+    }
+
+    .animal-banner {
+        flex-basis: calc((100% - var(--space-md)) / 2);
+    }
+
+    .status-scale ol,
+    .facts>div {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .status-scale li:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .dossier-styled .dossier>header {
+        padding: 250px 14.3vw 0 0;
+    }
+
+    .dossier-styled .dossier h1 {
+        font-size: 40px;
+    }
+
+    .dossier-styled .dossier h1.long-name {
+        font-size: 30px;
+    }
+
+    .dossier-styled .dossier>header p {
+        margin-right: 0;
+        font-size: 20px;
+    }
+
+    .dossier-styled .paw-trail img:nth-child(1) {
+        right: calc(72.57vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(2) {
+        right: calc(64.90vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(3) {
+        right: calc(58.02vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(4) {
+        right: calc(50.28vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(5) {
+        right: calc(42.69vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(6) {
+        right: calc(35.02vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(7) {
+        right: calc(27.51vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(8) {
+        right: calc(20.47vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(9) {
+        right: calc(13.99vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(10) {
+        right: calc(8.85vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(11) {
+        right: calc(7.19vw - 20px);
+    }
+
+    .dossier-styled .paw-trail img:nth-child(12) {
+        right: calc(3.24vw - 20px);
+    }
+
+    .dossier-styled .sidebar {
+        float: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+        gap: var(--space-lg);
+        width: auto;
+        margin: var(--space-md) 0 var(--space-xl);
+    }
+
+    .dossier-styled .sidebar section:only-child {
+        grid-column: 1 / -1;
+    }
+
+    .dossier-styled .quick-facts {
+        margin-bottom: 0;
+    }
+
+    .dossier-styled .classification h2 {
+        padding-left: var(--space-lg);
+    }
+
+    .dossier-styled .classification dl {
+        padding: 0 var(--space-md) var(--space-lg) 56px;
+        font-size: 20px;
+    }
+
+    
+}
+
