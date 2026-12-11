@@ -18,11 +18,19 @@ header.fcz-site-header {
     align-items: center;
 }
 
+<<<<<<< Updated upstream
 .fcz-logo {
     height: 40px;
 }
 
 .fcz-main-nav ul {
+=======
+.fcz-logo{
+    width: 18%;
+}
+
+.fcz-nav-list {
+>>>>>>> Stashed changes
     list-style: none;
     padding: 0;
     margin: 0;
@@ -39,6 +47,7 @@ header.fcz-site-header {
     text-decoration: underline;
 }
 
+<<<<<<< Updated upstream
 .content-container {
     padding: 20px;
     max-width: 800px;
@@ -89,4 +98,11 @@ footer {
     padding: 15px;
     margin-top: 30px;
     font-size: 14px;
+=======
+#cards img {
+    height: 250px;
+    width: 350px;
+    border-radius: 2px solid;
+    box-sizing: border-box;
+>>>>>>> Stashed changes
 }
